@@ -338,7 +338,9 @@ draw();cart();
     const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
     let e=Math.max(cw/iw,ch/ih);
     if(cw/ch<1)e=Math.min(e,cw/iw*1.35); /* celular em pé: mostra a peça e o logo inteiros */
-    const w=iw*e,h=ih*e;ctx.fillStyle="#0C0B0A";ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);desenhado=j}
+    const w=iw*e,h=ih*e;ctx.fillStyle="#0C0B0A";ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
+    if(h<ch){const y0=(ch-h)/2,f=h*.22;for(const[y,d]of[[y0,1],[y0+h,-1]]){const g=ctx.createLinearGradient(0,y,0,y+d*f);g.addColorStop(0,"#0C0B0A");g.addColorStop(1,"rgba(12,11,10,0)");ctx.fillStyle=g;ctx.fillRect(0,Math.min(y,y+d*f),cw,f)}} /* funde as bordas no celular */
+    desenhado=j}
   const ajustar=()=>{const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(canvas.clientWidth*dpr);
     canvas.height=Math.round(canvas.clientHeight*dpr);desenhado=-1;desenhar(Math.round(atual),true)};
   const progresso=()=>{const r=cine.getBoundingClientRect(),c=cine.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/(c||1)))};
