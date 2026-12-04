@@ -146,7 +146,7 @@ html:root:root{--bg:#0C0B0A;--sf:#16130F;--ink:#F3E9D2;--mu:#B8A98E;--ln:#2E2619
 .momento--direita{left:auto}
 .momento--centro{left:50%;right:auto;bottom:7vh;transform:translate(-50%,24px);text-align:center;width:max-content;max-width:calc(100% - 32px)}
 .momento--centro.ativo{transform:translate(-50%,0)}
-.painel{background:rgb(12 11 10/.42);border:1px solid rgb(201 162 75/.28);border-radius:14px;padding:clamp(20px,3vw,40px);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.painel{background:none;border:0;padding:0;text-shadow:0 2px 18px rgb(0 0 0/.85),0 0 4px rgb(0 0 0/.6)}
 .painel h1{font-size:clamp(2.4rem,6vw,4.6rem);color:#E3C675;margin-bottom:.4rem}
 .painel p{margin:0;color:var(--ink);opacity:.85;font-size:clamp(1rem,1.3vw,1.2rem)}
 .painel .destaque{font:600 clamp(1.6rem,3vw,2.6rem)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);opacity:1}
@@ -156,7 +156,6 @@ html:root:root{--bg:#0C0B0A;--sf:#16130F;--ink:#F3E9D2;--mu:#B8A98E;--ln:#2E2619
 @keyframes dica{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .cine.andou .cine-dica{opacity:0}
 @media (max-width:760px){.momento{bottom:10vh}.momento--direita{left:16px}}
-@media (prefers-reduced-motion:reduce){.cine{height:100vh}.momento{transition:none}}
 </style>
 </head>
 <body>
@@ -322,7 +321,7 @@ draw();cart();
   const F={total:160,desktop:"assets/frames/desktop/f_{n}.webp",mobile:"assets/frames/mobile/f_{n}.webp"};
   const cine=document.querySelector(".cine"),canvas=cine&&cine.querySelector(".cine-canvas");
   if(!cine||!canvas)return;
-  const reduzir=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduzir=false; /* a rolagem é do usuário: roda mesmo com "reduzir movimento" ligado */
   const celular=matchMedia("(max-width: 760px)").matches;
   const ctx=canvas.getContext("2d"),total=F.total,padrao=celular?F.mobile:F.desktop;
   const src=i=>padrao.replace("{n}",String(i+1).padStart(4,"0"));
