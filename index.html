@@ -338,6 +338,12 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
 draw();cart();
 </script>
 <script>
+/* Sempre abrir no topo (no vídeo), sem pular para as roupas */
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+if(location.hash){history.replaceState(null,"",location.pathname+location.search)}
+addEventListener("load",()=>scrollTo(0,0));
+document.querySelector(".logo").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector("#prod").scrollIntoView({behavior:"smooth"})}));
 /* Abertura cinematográfica: a rolagem toca os frames do vídeo (sem áudio) */
 (()=>{
   const F={total:160,desktop:"assets/frames/desktop/f_{n}.webp",mobile:"assets/frames/mobile/f_{n}.webp"};
