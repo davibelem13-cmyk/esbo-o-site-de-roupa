@@ -403,10 +403,10 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   const carregar=i=>{if(quadros[i])return quadros[i];const img=new Image();img.decoding="async";img.src=src(i);
     img.decode().then(()=>{img.ok=1;if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)}).catch(()=>{});return(quadros[i]=img)};
   carregar(0);
-  if(reduzir){carregar(total-1)}else{const fila=[];for(const p of [8,4,2,1])for(let i=0;i<total;i+=p)if(!fila.includes(i))fila.push(i);
+  if(reduzir){carregar(total-1)}else{const fila=[];for(let i=1;i<total;i++)fila.push(i); /* em ordem: o vídeo pode começar enquanto o resto baixa */
     let k=0;const prox=()=>{if(k>=fila.length)return;const img=carregar(fila[k++]);const seg=()=>prox();img.addEventListener("load",seg,{once:true});img.addEventListener("error",seg,{once:true});};
     const lote=()=>{for(let n=0;n<6;n++)prox()}; /* 6 downloads em paralelo, cada um puxa o próximo ao terminar */
-    const comecar=()=>setTimeout(lote,200);if(document.readyState==="complete")comecar();else addEventListener("load",comecar,{once:true});}
+    lote();}
   const pronto=i=>quadros[i]&&quadros[i].ok;
   const proximo=i=>{for(let d=0;d<total;d++){if(pronto(i-d))return i-d;if(pronto(i+d))return i+d}return -1};
   function desenhar(i,forcar){const j=proximo(i);if(j<0||(j===desenhado&&!forcar))return;const img=quadros[j];
@@ -420,9 +420,12 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
     canvas.height=Math.round(canvas.clientHeight*dpr);desenhado=-1;desenhar(Math.round(atual),true)};
   const DUR=8000;let t0=0;const t1=performance.now();
   const carregados=()=>{let n=0;for(let i=0;i<total;i++)if(pronto(i))n++;return n/total};
-  const progresso=()=>{const ag=performance.now();
-    if(!t0){if(carregados()>=.98||(ag-t1>4000&&carregados()>=.5))t0=ag;else return 0}
-    return Math.min(1,(ag-t0)/DUR)};
+  let seq=0;const contiguo=()=>{while(seq<total-1&&pronto(seq+1))seq++;return seq}; /* último quadro já pronto em sequência */
+  const progresso=()=>{const ag=performance.now(),c=contiguo();
+    if(!t0){if(c>=Math.min(24,total-1)||ag-t1>2500)t0=ag;else return 0}
+    let p=Math.min(1,(ag-t0)/DUR);const lim=c/(total-1);
+    if(p>lim){t0+=(p-lim)*DUR;p=lim} /* se a internet atrasar, espera os quadros em vez de pular */
+    return p};
   const marcar=p=>{for(const m of momentos){const de=+m.dataset.de||0,ate=+(m.dataset.ate||1);
     m.classList.toggle("ativo",p>=de&&(p<ate||(ate>=1&&p>=1)))}cine.classList.toggle("andou",p>.02)};
   const quadro=()=>{alvo=progresso()*(total-1);atual=alvo;
