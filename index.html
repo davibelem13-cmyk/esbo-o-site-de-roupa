@@ -404,8 +404,9 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
     img.decode().then(()=>{img.ok=1;if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)}).catch(()=>{});return(quadros[i]=img)};
   carregar(0);
   if(reduzir){carregar(total-1)}else{const fila=[];for(const p of [8,4,2,1])for(let i=0;i<total;i+=p)if(!fila.includes(i))fila.push(i);
-    let k=0;const lote=()=>{for(let n=0;n<4&&k<fila.length;n++)carregar(fila[k++]);if(k<fila.length)setTimeout(lote,60)};
-    const comecar=()=>setTimeout(lote,300);if(document.readyState==="complete")comecar();else addEventListener("load",comecar,{once:true});}
+    let k=0;const prox=()=>{if(k>=fila.length)return;const img=carregar(fila[k++]);const seg=()=>prox();img.addEventListener("load",seg,{once:true});img.addEventListener("error",seg,{once:true});};
+    const lote=()=>{for(let n=0;n<6;n++)prox()}; /* 6 downloads em paralelo, cada um puxa o próximo ao terminar */
+    const comecar=()=>setTimeout(lote,200);if(document.readyState==="complete")comecar();else addEventListener("load",comecar,{once:true});}
   const pronto=i=>quadros[i]&&quadros[i].ok;
   const proximo=i=>{for(let d=0;d<total;d++){if(pronto(i-d))return i-d;if(pronto(i+d))return i+d}return -1};
   function desenhar(i,forcar){const j=proximo(i);if(j<0||(j===desenhado&&!forcar))return;const img=quadros[j];
