@@ -401,13 +401,13 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   const quadros=new Array(total),momentos=[...cine.querySelectorAll(".momento")];
   let alvo=0,atual=0,desenhado=-1;
   const carregar=i=>{if(quadros[i])return quadros[i];const img=new Image();img.decoding="async";img.src=src(i);
-    img.decode().then(()=>{img.ok=1;if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)}).catch(()=>{});return(quadros[i]=img)};
+    const fim=()=>{img.ok=1;if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)};img.decode().then(fim).catch(()=>{if(img.complete&&img.naturalWidth)fim();else img.addEventListener("load",fim,{once:true})});return(quadros[i]=img)};
   carregar(0);
   if(reduzir){carregar(total-1)}else{const fila=[];for(let i=1;i<total;i++)fila.push(i); /* em ordem: o vídeo pode começar enquanto o resto baixa */
     let k=0;const prox=()=>{if(k>=fila.length)return;const img=carregar(fila[k++]);const seg=()=>prox();img.addEventListener("load",seg,{once:true});img.addEventListener("error",seg,{once:true});};
     const lote=()=>{for(let n=0;n<6;n++)prox()}; /* 6 downloads em paralelo, cada um puxa o próximo ao terminar */
     lote();}
-  const pronto=i=>quadros[i]&&quadros[i].ok;
+  const pronto=i=>quadros[i]&&(quadros[i].ok||(quadros[i].complete&&quadros[i].naturalWidth>0));
   const proximo=i=>{for(let d=0;d<total;d++){if(pronto(i-d))return i-d;if(pronto(i+d))return i+d}return -1};
   function desenhar(i,forcar){const j=proximo(i);if(j<0||(j===desenhado&&!forcar))return;const img=quadros[j];
     const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
@@ -424,7 +424,7 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   const progresso=()=>{const ag=performance.now(),c=contiguo();
     if(!t0){if(c>=Math.min(24,total-1)||ag-t1>2500)t0=ag;else return 0}
     let p=Math.min(1,(ag-t0)/DUR);const lim=c/(total-1);
-    if(p>lim){t0+=(p-lim)*DUR;p=lim} /* se a internet atrasar, espera os quadros em vez de pular */
+    if(p>lim&&ag-t1<DUR*3){t0+=(p-lim)*DUR;p=lim} /* se a internet atrasar, espera os quadros em vez de pular */
     return p};
   const marcar=p=>{for(const m of momentos){const de=+m.dataset.de||0,ate=+(m.dataset.ate||1);
     m.classList.toggle("ativo",p>=de&&(p<ate||(ate>=1&&p>=1)))}cine.classList.toggle("andou",p>.02)};
