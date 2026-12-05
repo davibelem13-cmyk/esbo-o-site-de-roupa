@@ -6,7 +6,13 @@
 <title>Vitrine | Moda Feminina</title>
 <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)">
 <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Vitrine, moda feminina: vestidos, conjuntos e looks para festa com pedido rápido pelo WhatsApp, 5% de desconto no Pix e até 6x sem juros.">
+<meta name="theme-color" content="#0C0B0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#FAF7F3;--sf:#fff;--ink:#1A1714;--mu:#6B625A;--ln:#E5DCD1;--nu:#D9C3AE;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141210;--sf:#1E1B18;--ink:#F3ECE4;--mu:#B3A89C;--ln:#35302B;--nu:#8C7560;--on:#141210;color-scheme:dark}}
@@ -261,7 +267,7 @@ const OCS=["Looks para trabalho","Looks para festas","Looks casuais","Looks para
 const TM=["P","M","G","GG"],A="assets/produtos/";
 /* id, nome, categoria, ocasião(0 trabalho,1 festas,2 casuais,3 noite,4 especiais), preço, cor, vídeo, fotos, extras */
 const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#16130F","#2E2619"],cores:[cor],t:TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
-  vid:v?A+"v"+v+".mp4":"",img:A+(f.length?"f"+f[0]:"p"+v)+".webp",fotos:(f.length?f.map(k=>A+"f"+k+".webp"):[A+"p"+v+".webp"])});
+  vid:v?A+"v"+v+".mp4":"",img:A+"t/"+(f.length?"f"+f[0]:"p"+v)+".webp",fotos:(f.length?f.map(k=>A+"f"+k+".webp"):[A+"p"+v+".webp"])});
 const P=[
 mk(1,"Vestido Curto Drapeado Ombro Só Vinho","Vestidos",3,0,["Vinho","#6E1F33"],"01",[],{b:1,nv:1,tags:["Moda festa"],d:"Vestido curto franzido no corpo, um ombro só e faixa longa que cai pelas costas. Tom vinho que valoriza a pele."}),
 mk(2,"Vestido Longo Ombro Só Terracota","Vestidos",1,0,["Terracota","#A8442A"],"02",[],{b:1,tags:["Moda festa"],d:"Vestido longo de caimento fluido, alça única e decote assimétrico. Elegante sem esforço, do dia à noite."}),
