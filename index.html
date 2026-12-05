@@ -187,6 +187,22 @@ section{padding:1.75rem 0}
 .ph img{transition:transform .6s}.card .ph:hover img{transform:scale(1.03)}
 .ct>span{position:relative;z-index:2;text-shadow:0 1px 8px rgb(0 0 0/.7);color:#F3E9D2}
 .ct{background-size:cover}
+
+/* cabeçalho mais baixo */
+.top{font-size:.74rem;padding:.25rem 1rem;letter-spacing:.03em}
+.hd{padding:.45rem 1.25rem;gap:.75rem}
+.logo{font-size:1.5rem}
+.sr input{padding:.42rem .9rem;font-size:.88rem}
+.ib{padding:.35rem;font-size:1.1rem}
+.nv{padding:.3rem 1.25rem .4rem;gap:1rem;font-size:.88rem}
+@media (max-width:640px){
+.top{font-size:.66rem;padding:.2rem .6rem}
+.hd{padding:.4rem .9rem;gap:.4rem .6rem}
+.logo{font-size:1.25rem;letter-spacing:.22em}
+.sr input{padding:.34rem .8rem;font-size:.82rem}
+.ib{font-size:1rem;padding:.3rem}
+.nv{padding:.25rem .9rem .35rem;font-size:.8rem;gap:.85rem}
+}
 </style>
 </head>
 <body>
@@ -369,12 +385,12 @@ document.querySelector(".logo").addEventListener("click",e=>{e.preventDefault();
 document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector("#prod").scrollIntoView({behavior:"smooth"})}));
 /* Abertura cinematográfica: o vídeo (frames, sem áudio) toca sozinho e para no último quadro */
 (()=>{
-  const F={total:160,desktop:"assets/frames/desktop/f_{n}.webp",mobile:"assets/frames/mobile/f_{n}.webp"};
+  const F={total:192,desktop:"assets/frames/desktop/f_{n}.webp",mobile:"assets/frames/mobile/f_{n}.webp"};
   const cine=document.querySelector(".cine"),canvas=cine&&cine.querySelector(".cine-canvas");
   if(!cine||!canvas)return;
   const reduzir=false; /* a rolagem é do usuário: roda mesmo com "reduzir movimento" ligado */
   const celular=matchMedia("(max-width: 760px)").matches;
-  const ctx=canvas.getContext("2d"),total=F.total,padrao=celular?F.mobile:F.desktop;
+  const ctx=canvas.getContext("2d",{alpha:false}),total=F.total,padrao=celular?F.mobile:F.desktop;
   const src=i=>padrao.replace("{n}",String(i+1).padStart(4,"0"));
   const quadros=new Array(total),momentos=[...cine.querySelectorAll(".momento")];
   let alvo=0,atual=0,desenhado=-1;
@@ -389,7 +405,7 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
     const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
     let e=Math.max(cw/iw,ch/ih);
     if(cw/ch<1)e=Math.min(e,cw/iw*1.35); /* celular em pé: mostra a peça e o logo inteiros */
-    const w=iw*e,h=ih*e;ctx.fillStyle="#0C0B0A";ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";const w=iw*e,h=ih*e;ctx.fillStyle="#0C0B0A";ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
     if(h<ch){const y0=(ch-h)/2,f=h*.22;for(const[y,d]of[[y0,1],[y0+h,-1]]){const g=ctx.createLinearGradient(0,y,0,y+d*f);g.addColorStop(0,"#0C0B0A");g.addColorStop(1,"rgba(12,11,10,0)");ctx.fillStyle=g;ctx.fillRect(0,Math.min(y,y+d*f),cw,f)}} /* funde as bordas no celular */
     desenhado=j}
   const ajustar=()=>{const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(canvas.clientWidth*dpr);
