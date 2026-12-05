@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vitrine | Moda Feminina</title>
-<link rel="preload" as="image" href="assets/abertura/poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)" fetchpriority="high">
 <meta name="description" content="Vitrine, moda feminina: vestidos, conjuntos e looks para festa com pedido rápido pelo WhatsApp, 5% de desconto no Pix e até 6x sem juros.">
 <meta name="theme-color" content="#0C0B0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,8 +145,7 @@ html:root:root{--bg:#0C0B0A;--sf:#16130F;--ink:#F3E9D2;--mu:#B8A98E;--ln:#2E2619
 /* abertura cinematografica: a rolagem toca o video (frames) */
 .cine{position:relative;height:var(--altura,380vh);background:#0C0B0A;padding:0}
 .cine-palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.cine-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0C0B0A}
-@media (max-aspect-ratio:1/1){.cine-video{left:50%;width:135%;transform:translateX(-50%);object-fit:contain;-webkit-mask-image:linear-gradient(transparent 22%,#000 34%,#000 66%,transparent 78%);mask-image:linear-gradient(transparent 22%,#000 34%,#000 66%,transparent 78%)}}
+.cine-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cine-vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgb(0 0 0/.45) 100%),linear-gradient(to bottom,transparent 72%,var(--bg) 100%)}
 .momento{position:absolute;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);bottom:12vh;max-width:36rem;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1),filter .7s;pointer-events:none}
 .momento.ativo{opacity:1;transform:none;filter:none;pointer-events:auto}
@@ -230,7 +230,7 @@ section{padding:1.75rem 0}
 
 <section class="cine" id="hero" style="--altura:100svh" aria-label="Abertura">
   <div class="cine-palco">
-    <video class="cine-video" poster="assets/abertura/poster.webp" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <canvas class="cine-canvas" aria-hidden="true"></canvas>
     <div class="cine-vinheta"></div>
     <div class="momento ativo" data-de="0" data-ate="0.3">
       <div class="painel"><span class="rotulo">Moda feminina</span><h1>Vitrine</h1><p>Um estilo para cada dia.</p></div>
@@ -389,22 +389,49 @@ if(location.hash){history.replaceState(null,"",location.pathname+location.search
 addEventListener("load",()=>scrollTo(0,0));
 document.querySelector(".logo").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:"smooth"})});
 document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector("#prod").scrollIntoView({behavior:"smooth"})}));
-/* Abertura cinematográfica: vídeo leve (MP4, sem áudio) que toca sozinho e para no último quadro */
+/* Abertura cinematográfica: o vídeo (frames, sem áudio) toca sozinho e para no último quadro */
 (()=>{
-  const cine=document.querySelector(".cine"),v=cine&&cine.querySelector(".cine-video");
-  if(!cine||!v)return;
+  const F={total:160,desktop:"assets/frames/desktop/f_{n}.webp",mobile:"assets/frames/mobile/f_{n}.webp"};
+  const cine=document.querySelector(".cine"),canvas=cine&&cine.querySelector(".cine-canvas");
+  if(!cine||!canvas)return;
+  const reduzir=false; /* a rolagem é do usuário: roda mesmo com "reduzir movimento" ligado */
   const celular=matchMedia("(max-width: 760px)").matches;
-  v.src=celular?"assets/abertura/seda-m.mp4":"assets/abertura/seda.mp4";
-  v.muted=true;v.loop=false;
-  const momentos=[...cine.querySelectorAll(".momento")];
+  const ctx=canvas.getContext("2d",{alpha:false}),total=F.total,padrao=celular?F.mobile:F.desktop;
+  const src=i=>padrao.replace("{n}",String(i+1).padStart(4,"0"));
+  const quadros=new Array(total),momentos=[...cine.querySelectorAll(".momento")];
+  let alvo=0,atual=0,desenhado=-1;
+  const carregar=i=>{if(quadros[i])return quadros[i];const img=new Image();img.decoding="async";img.src=src(i);
+    img.decode().then(()=>{img.ok=1;if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)}).catch(()=>{});return(quadros[i]=img)};
+  carregar(0);
+  if(reduzir){carregar(total-1)}else{const fila=[];for(let i=1;i<total;i++)fila.push(i); /* em ordem: o vídeo pode começar enquanto o resto baixa */
+    let k=0;const prox=()=>{if(k>=fila.length)return;const img=carregar(fila[k++]);const seg=()=>prox();img.addEventListener("load",seg,{once:true});img.addEventListener("error",seg,{once:true});};
+    const lote=()=>{for(let n=0;n<6;n++)prox()}; /* 6 downloads em paralelo, cada um puxa o próximo ao terminar */
+    lote();}
+  const pronto=i=>quadros[i]&&quadros[i].ok;
+  const proximo=i=>{for(let d=0;d<total;d++){if(pronto(i-d))return i-d;if(pronto(i+d))return i+d}return -1};
+  function desenhar(i,forcar){const j=proximo(i);if(j<0||(j===desenhado&&!forcar))return;const img=quadros[j];
+    const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
+    let e=Math.max(cw/iw,ch/ih);
+    if(cw/ch<1)e=Math.min(e,cw/iw*1.35); /* celular em pé: mostra a peça e o logo inteiros */
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";const w=iw*e,h=ih*e;ctx.fillStyle="#0C0B0A";ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
+    if(h<ch){const y0=(ch-h)/2,f=h*.22;for(const[y,d]of[[y0,1],[y0+h,-1]]){const g=ctx.createLinearGradient(0,y,0,y+d*f);g.addColorStop(0,"#0C0B0A");g.addColorStop(1,"rgba(12,11,10,0)");ctx.fillStyle=g;ctx.fillRect(0,Math.min(y,y+d*f),cw,f)}} /* funde as bordas no celular */
+    desenhado=j}
+  const ajustar=()=>{const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(canvas.clientWidth*dpr);
+    canvas.height=Math.round(canvas.clientHeight*dpr);desenhado=-1;desenhar(Math.round(atual),true)};
+  const DUR=8000;let t0=0;const t1=performance.now();
+  const carregados=()=>{let n=0;for(let i=0;i<total;i++)if(pronto(i))n++;return n/total};
+  let seq=0;const contiguo=()=>{while(seq<total-1&&pronto(seq+1))seq++;return seq}; /* último quadro já pronto em sequência */
+  const progresso=()=>{const ag=performance.now(),c=contiguo();
+    if(!t0){if(c>=Math.min(24,total-1)||ag-t1>2500)t0=ag;else return 0}
+    let p=Math.min(1,(ag-t0)/DUR);const lim=c/(total-1);
+    if(p>lim){t0+=(p-lim)*DUR;p=lim} /* se a internet atrasar, espera os quadros em vez de pular */
+    return p};
   const marcar=p=>{for(const m of momentos){const de=+m.dataset.de||0,ate=+(m.dataset.ate||1);
-    m.classList.toggle("ativo",p>=de&&(p<ate||(ate>=1&&p>=1)))}};
-  const tick=()=>{if(v.duration){marcar(v.ended?1:v.currentTime/v.duration)}if(!v.ended)requestAnimationFrame(tick)};
-  v.addEventListener("ended",()=>marcar(1));
-  const tocar=()=>v.play().catch(()=>{});
-  tocar();v.addEventListener("canplay",tocar,{once:true});
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!v.ended)tocar()});
-  requestAnimationFrame(tick);
+    m.classList.toggle("ativo",p>=de&&(p<ate||(ate>=1&&p>=1)))}cine.classList.toggle("andou",p>.02)};
+  const quadro=()=>{alvo=progresso()*(total-1);atual=alvo;
+    desenhar(Math.round(atual));marcar(atual/(total-1));if(atual<total-1)requestAnimationFrame(quadro)};
+  addEventListener("resize",ajustar);ajustar();
+  if(reduzir){marcar(0)}else requestAnimationFrame(quadro);
 })();
 </script>
 </body>
