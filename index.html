@@ -232,7 +232,7 @@ section{padding:1.75rem 0}
   <div class="cine-palco">
     <canvas class="cine-canvas" aria-hidden="true"></canvas>
     <div class="cine-vinheta"></div>
-    <div class="momento" data-de="0" data-ate="0.3">
+    <div class="momento ativo" data-de="0" data-ate="0.3">
       <div class="painel"><span class="rotulo">Moda feminina</span><h1>Vitrine</h1><p>Um estilo para cada dia.</p></div>
     </div>
     <div class="momento momento--direita" data-de="0.36" data-ate="0.68">
@@ -401,11 +401,12 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   const quadros=new Array(total),momentos=[...cine.querySelectorAll(".momento")];
   let alvo=0,atual=0,desenhado=-1;
   const carregar=i=>{if(quadros[i])return quadros[i];const img=new Image();img.decoding="async";img.src=src(i);
-    img.onload=()=>{if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)};return(quadros[i]=img)};
+    img.decode().then(()=>{img.ok=1;if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)}).catch(()=>{});return(quadros[i]=img)};
   carregar(0);
   if(reduzir){carregar(total-1)}else{const fila=[];for(const p of [8,4,2,1])for(let i=0;i<total;i+=p)if(!fila.includes(i))fila.push(i);
-    let k=0;const lote=()=>{for(let n=0;n<6&&k<fila.length;n++)carregar(fila[k++]);if(k<fila.length)setTimeout(lote,40)};lote();}
-  const pronto=i=>quadros[i]&&quadros[i].complete&&quadros[i].naturalWidth;
+    let k=0;const lote=()=>{for(let n=0;n<4&&k<fila.length;n++)carregar(fila[k++]);if(k<fila.length)setTimeout(lote,60)};
+    const comecar=()=>setTimeout(lote,300);if(document.readyState==="complete")comecar();else addEventListener("load",comecar,{once:true});}
+  const pronto=i=>quadros[i]&&quadros[i].ok;
   const proximo=i=>{for(let d=0;d<total;d++){if(pronto(i-d))return i-d;if(pronto(i+d))return i+d}return -1};
   function desenhar(i,forcar){const j=proximo(i);if(j<0||(j===desenhado&&!forcar))return;const img=quadros[j];
     const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
