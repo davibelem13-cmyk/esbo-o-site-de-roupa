@@ -10,5 +10,19 @@
       ]
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/foto/:id",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|meta-externalagent|Twitterbot|TelegramBot|Slackbot|Discordbot|LinkedInBot|Googlebot|bingbot|Bot|bot|crawler|preview).*"
+        }
+      ],
+      "destination": "/?p=:id",
+      "permanent": false
+    }
+  ]
 }
