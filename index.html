@@ -381,7 +381,7 @@ function checkout(){closeAll();const s=sub(),d=CUP?s*CUP/100:0,fr=s-d>=CFG.frete
   md.classList.add("o");ov.classList.add("o");
   $("#ok").onclick=()=>{if(!$("#k1").value||!$("#k2").value||!$("#k4").value){$("#km").textContent="Preencha nome, e-mail e endereço.";return}md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><h2>Pedido recebido</h2><p>Obrigada, ${$("#k1").value}! Este é um pedido de demonstração e nenhum pagamento foi feito.</p><button class="btn" data-cl>Voltar à loja</button>`;C=[];CUP=null;cart()}}
 const WA="5587991704414";
-function wa(items){const l=items.map(i=>{const p=find(i.id);return `• ${i.q}x ${p.n}\n   Cor: ${i.cor} | Tamanho: ${i.tam}\n   Valor: ${fm(p.p*i.q)}`});const s=items.reduce((a,i)=>a+find(i.id).p*i.q,0),d=items===C&&CUP?s*CUP/100:0;
+function wa(items){const l=items.map(i=>{const p=find(i.id);return `• ${i.q}x ${p.n}\n   Cor: ${i.cor} | Tamanho: ${i.tam}\n   Valor: ${fm(p.p*i.q)}\n   Foto: https://vitrine-moda-steel.vercel.app/peca/${p.id}`});const s=items.reduce((a,i)=>a+find(i.id).p*i.q,0),d=items===C&&CUP?s*CUP/100:0;
   const m=`Olá! Quero fazer um pedido:\n\n${l.join("\n")}\n\n`+(d?`Cupom ${CUP}%: -${fm(d)}\n`:"")+`Total: ${fm(s-d)}`;
   const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 /* eventos */
@@ -419,6 +419,8 @@ ligar();new MutationObserver(ligar).observe(document.body,{childList:true,subtre
 /* Sempre abrir no topo (no vídeo), sem pular para as roupas */
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 if(location.hash){history.replaceState(null,"",location.pathname+location.search)}
+/* link da foto da peça (mensagem do WhatsApp) abre a peça: ?p=ID */
+{const pid=new URLSearchParams(location.search).get("p");if(pid&&find(pid)){history.replaceState(null,"",location.pathname);addEventListener("load",()=>setTimeout(()=>openP(+pid),300))}}
 addEventListener("load",()=>scrollTo(0,0));
 document.querySelector(".logo").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:"smooth"})});
 document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector("#prod").scrollIntoView({behavior:"smooth"})}));
