@@ -164,6 +164,7 @@ html:root:root{--bg:#0C0B0A;--sf:#16130F;--ink:#F3E9D2;--mu:#B8A98E;--ln:#2E2619
 @keyframes dica{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .cine.andou .cine-dica{opacity:0}
 @media (max-width:760px){.momento{bottom:10vh}.momento--direita{left:16px}}
+@media (orientation:portrait) and (max-width:760px){.cine{height:auto!important}.cine-palco{position:relative;height:calc(100vw*.76 + 12.5rem)}.momento,.momento--centro{bottom:1.6rem}.cine-dica{display:none}} /* celular em pé: vídeo colado na barra, sem faixa vazia */
 
 /* celular: vitrine compacta (computador continua igual) */
 @media (max-width:640px){
@@ -445,8 +446,8 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
     const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
     let e=Math.max(cw/iw,ch/ih);
     if(cw/ch<1)e=Math.min(e,cw/iw*1.35); /* celular em pé: mostra a peça e o logo inteiros */
-    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";const w=iw*e,h=ih*e;ctx.fillStyle="#0C0B0A";ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
-    if(h<ch){const y0=(ch-h)/2,f=h*.22;for(const[y,d]of[[y0,1],[y0+h,-1]]){const g=ctx.createLinearGradient(0,y,0,y+d*f);g.addColorStop(0,"#0C0B0A");g.addColorStop(1,"rgba(12,11,10,0)");ctx.fillStyle=g;ctx.fillRect(0,Math.min(y,y+d*f),cw,f)}} /* funde as bordas no celular */
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";const w=iw*e,h=ih*e;ctx.fillStyle="#0C0B0A";ctx.fillRect(0,0,cw,ch);const y0=cw/ch<1?0:(ch-h)/2;ctx.drawImage(img,(cw-w)/2,y0,w,h);
+    if(h<ch){f=h*.22;for(const[y,d]of[[y0,1],[y0+h,-1]]){const g=ctx.createLinearGradient(0,y,0,y+d*f);g.addColorStop(0,"#0C0B0A");g.addColorStop(1,"rgba(12,11,10,0)");ctx.fillStyle=g;ctx.fillRect(0,Math.min(y,y+d*f),cw,f)}} /* funde as bordas no celular */
     desenhado=j}
   const ajustar=()=>{const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(canvas.clientWidth*dpr);
     canvas.height=Math.round(canvas.clientHeight*dpr);desenhado=-1;desenhar(Math.round(atual),true)};
