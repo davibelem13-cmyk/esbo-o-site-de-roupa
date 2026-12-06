@@ -396,7 +396,7 @@ document.addEventListener("click",e=>{const t=e.target,g=a=>t.closest("["+a+"]")
   if(x=g("data-r")){C.splice(+x.dataset.r,1);cart();return}
   if(t.id=="ca"){const v=CFG.cupons[$("#cu").value.trim().toUpperCase()];CUP=v||null;cart();$("#cm").textContent=v?"Cupom aplicado.":"Cupom inválido.";return}
   
-  if(t.id=="fin"){wa(C);return}});
+  if(t.id=="fin"){wa(C);C=[];CUP=null;cart();closeAll();return}});
 $("#bCart").onclick=openCart;
 $("#bFav").onclick=()=>{S.fav=!S.fav;S.cat=null;draw();$("#prod").scrollIntoView()};
 $("#bAcc").onclick=()=>{closeAll();md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><h2>Minha conta</h2><p>Login, cadastro, recuperação de senha, endereços e histórico de pedidos precisam de um servidor com autenticação segura. Esta versão é só a vitrine.</p><button class="btn" data-cl>Entendi</button>`;md.classList.add("o");ov.classList.add("o")};
