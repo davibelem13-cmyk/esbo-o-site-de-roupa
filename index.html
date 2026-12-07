@@ -62,7 +62,7 @@ section{padding:3rem 0}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .sh h2{font-size:clamp(1.9rem,4vw,2.75rem)}
 .lk{background:none;border:0;text-decoration:underline;color:var(--mu)}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem}
 .ct{aspect-ratio:4/5;border:0;display:flex;align-items:flex-end;padding:1rem;font:600 1.5rem "Cormorant Garamond",serif;color:#1A1714;text-align:left}
 .ct:hover{filter:brightness(.95)}
 .ph,.mp,.th button,.ig div,.ct{position:relative;overflow:hidden}
@@ -173,6 +173,7 @@ section{padding:1.75rem 0}
 .ben{grid-template-columns:1fr 1fr;gap:.5rem;padding:1rem 0}
 .ben b{font-size:.78rem;font-weight:500;line-height:1.3}
 .cats{grid-template-columns:repeat(3,1fr);gap:.5rem}
+.ct:last-child:nth-child(3n+1){grid-column:1/-1;aspect-ratio:2/1}
 .ct{aspect-ratio:3/4;padding:0 .2rem .35rem;font-size:.95rem;line-height:1.1;justify-content:center;text-align:center}
 .ct svg,.ct img{height:calc(100% - 1.6rem)!important}
 .gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .7rem}
@@ -295,11 +296,11 @@ section{padding:1.75rem 0}
 
 <script>
 const CFG={pix:5,parc:6,msg:["Pedido rápido pelo WhatsApp","5% de desconto no Pix","Até 6x sem juros","Atendimento personalizado"],cupons:{VITRINE10:10}};
-const CATS=["Novidades","Vestidos","Conjuntos","Moda festa","Shorts","Jeans"];
+const CATS=["Novidades","Vestidos","Conjuntos","Moda festa","Shorts","Jeans","Chinelos"];
 const OCS=["Looks para trabalho","Looks para festas","Looks casuais","Looks para noite","Looks especiais"];
-const TM=["P","M","G","GG"],A="assets/produtos/";
+const TM=["P","M","G","GG"],TC=["33/34","35/36","37/38","39/40"],A="assets/produtos/";
 /* id, nome, categoria, ocasião(0 trabalho,1 festas,2 casuais,3 noite,4 especiais), preço, cor, vídeo, fotos, extras */
-const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#16130F","#2E2619"],cores:[cor],t:TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
+const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#16130F","#2E2619"],cores:x.cores||[cor],t:x.t||TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
   vid:v?A+"v"+v+".mp4":"",img:A+"t/"+(f.length?"f"+f[0]:"p"+v)+".webp",fotos:(f.length?f.map(k=>A+"f"+k+".webp"):[A+"p"+v+".webp"])});
 const P=[
 mk(1,"Vestido Curto Drapeado Ombro Só Vinho","Vestidos",3,0,["Vinho","#6E1F33"],"01",[],{b:1,nv:1,tags:["Moda festa"],d:"Vestido curto franzido no corpo, um ombro só e faixa longa que cai pelas costas. Tom vinho que valoriza a pele."}),
@@ -315,8 +316,13 @@ mk(10,"Conjunto Frente Única e Saia Franzida Verde Oliva","Moda festa",3,0,["Ve
 mk(11,"Conjunto Colete Easy e Short de Botões Cáqui","Conjuntos",2,0,["Cáqui","#A08C7A"],"",["18","17","19","20"],{nv:1,tags:["Shorts"],d:"Colete cropped com zíper e barra Easy, mais short de cintura alta com botões aparentes. Tons terrosos combinando."}),
 mk(12,"Conjunto Colete com Argolas e Short-Saia Off White","Conjuntos",0,0,["Off white","#EDE3D0"],"",["25","21","22","26"],{tags:["Shorts"],d:"Colete cropped de lapela com argolas metálicas e short-saia com cinto de fivela. Alfaiataria leve e moderna."}),
 mk(13,"Conjunto T-shirt Born to Roam e Short Marrom","Conjuntos",2,0,["Creme e marrom","#7A5E4E"],"",["27","23","24"],{tags:["Shorts"],d:"T-shirt creme com estampa Easy e short de sarja marrom com barra dobrada. Casual com personalidade."}),
-mk(14,"Conjunto Regata Brilho e Short Jeans","Conjuntos",3,0,["Nude e jeans","#D9A77C"],"",["30","28","29"],{b:1,tags:["Jeans","Shorts"],d:"Regata nude com aplicação de brilhos e short jeans de lavagem clara. Perfeito para sair à noite."})];
-const PR={1:229.9,2:279.9,3:199.9,4:189.9,5:219.9,6:249.9,7:269.9,8:259.9,9:289.9,10:269.9,11:229.9,12:239.9,13:179.9,14:219.9};
+mk(14,"Conjunto Regata Brilho e Short Jeans","Conjuntos",3,0,["Nude e jeans","#D9A77C"],"",["30","28","29"],{b:1,tags:["Jeans","Shorts"],d:"Regata nude com aplicação de brilhos e short jeans de lavagem clara. Perfeito para sair à noite."}),
+/* chinelos: cores [nome, cor, foto que abre ao escolher a cor] */
+mk(15,"Chinelo Easy Lança Perfume Tira de Strass","Chinelos",2,0,0,"",["31","32","33","34"],{nv:1,t:TC,cores:[["Branco","#EDEAE4",0],["Preto","#141210",1],["Caramelo","#B07A48",2]],d:"Chinelo Lança Perfume Easy com tira toda bordada em strass e ponteira metálica. Palmilha macia com relevo de monograma. Brilho na medida certa para o dia a dia."}),
+mk(16,"Rasteira Trançada Lança Perfume","Chinelos",2,0,0,"",["35","36","37","38"],{nv:1,t:TC,cores:[["Dourado","#C9A24B",0],["Prata","#BFC0C2",1],["Preto","#141210",3]],d:"Rasteira de dedo com tiras finas trançadas e nó com o monograma LP em metal. Palmilha com costura aparente, leve e elegante."}),
+mk(17,"Chinelo Lança Perfume Logo LP","Chinelos",2,0,0,"",["39","40","41"],{nv:1,t:TC,cores:[["Vinho","#7A1E2C",0],["Preto","#141210",1],["Nude","#E3C9A6",1],["Azul","#8FA9C9",2]],d:"Chinelo com tira lisa e logo LP em destaque. Solado com relevo de monograma, confortável para usar o dia inteiro."}),
+mk(18,"Chinelo Easy Plataforma Tiras Finas","Chinelos",2,0,0,"",["42"],{nv:1,t:TC,cores:[["Rosa","#D9A3A0",0],["Terracota","#9A4E3E",0]],d:"Chinelo Lança Perfume Easy com plataforma baixa, tiras finas e detalhe dourado. Lateral com a assinatura da marca."})];
+const PR={15:179.9,16:149.9,17:119.9,18:139.9,1:229.9,2:279.9,3:199.9,4:189.9,5:219.9,6:249.9,7:269.9,8:259.9,9:289.9,10:269.9,11:229.9,12:239.9,13:179.9,14:219.9};
 P.forEach(p=>p.p=PR[p.id]);
 const find=id=>P.find(p=>p.id==id);
 const S={cat:null,oc:null,q:"",fav:false};
@@ -339,7 +345,7 @@ $("#nav").innerHTML=`<button class="mn" id="bm">&#9776; Categorias</button>`+CAT
 $("#mg").innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join("");
 $("#bm").onclick=()=>$("#mega").classList.toggle("o");
 /* blocos */
-$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5]].map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#16130F">${pa(find(id))}<span>${c}</span></button>`).join("");
+$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#16130F">${pa(find(id))}<span>${c}</span></button>`).join("");
 $("#oc").innerHTML=OCS.map((o,i)=>`<button data-o2="${i}" class="${i?"":"on"}">${o}</button>`).join("");
 $("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("");
 /* cards */
@@ -369,11 +375,11 @@ function closeAll(){dw.classList.remove("o");md.classList.remove("o");ov.classLi
 function openCart(){closeAll();cart();dw.classList.add("o");ov.classList.add("o")}
 function openP(id){const p=find(id);const CL=p.cores;let cor=0,tam=null,q=1,im=0;const G=[...(p.vid?[{v:p.vid}]:[]),...p.fotos.filter(f=>!p.vid||f.includes("/f")).map(f=>({f}))];
   const rel=P.filter(r=>r.id!=id&&(r.c==p.c||r.o==p.o)).slice(0,3);
-  const R=()=>{md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#16130F">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#16130F" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros · ${fm(p.p*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> <button class="lk" id="gm">Guia de medidas</button><div class="opt">${p.t.map(t=>`<button data-t="${t}" class="${t==tam?"on":""}">${t}</button>`).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${p.est?`Em estoque (${p.est} un.)`:"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div><h3 style="margin:2rem 0 1rem">Combina com</h3><div class="gr">${rel.map(card).join("")}</div>`;
-    if(!G[im].v)$("#mp").onclick=()=>$("#mp").classList.toggle("z");$("#gm").onclick=()=>{$("#gmt").hidden=!$("#gmt").hidden};
+  const R=()=>{md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#16130F">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#16130F" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros · ${fm(p.p*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> ${p.t==TM?`<button class="lk" id="gm">Guia de medidas</button>`:""}<div class="opt">${p.t.map(t=>`<button data-t="${t}" class="${t==tam?"on":""}">${t}</button>`).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${p.est?`Em estoque (${p.est} un.)`:"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div><h3 style="margin:2rem 0 1rem">Combina com</h3><div class="gr">${rel.map(card).join("")}</div>`;
+    if(!G[im].v)$("#mp").onclick=()=>$("#mp").classList.toggle("z");if($("#gm"))$("#gm").onclick=()=>{$("#gmt").hidden=!$("#gmt").hidden};
     const add=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return false}const k=C.find(i=>i.id==id&&i.cor==CL[cor][0]&&i.tam==tam);k?k.q+=q:C.push({id,cor:CL[cor][0],tam,q});cart();return true};
     $("#ad").onclick=()=>{if(add()){$("#pm").textContent="Adicionado ao carrinho.";}};$("#bn").onclick=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return}wa([{id,cor:CL[cor][0],tam,q}])};
-    md.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{cor=+b.dataset.co;R()});md.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tam=b.dataset.t;R()});md.querySelectorAll("[data-im]").forEach(b=>b.onclick=()=>{im=+b.dataset.im;R()});
+    md.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{cor=+b.dataset.co;if(CL[cor][2]!=null)im=CL[cor][2];R()});md.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tam=b.dataset.t;R()});md.querySelectorAll("[data-im]").forEach(b=>b.onclick=()=>{im=+b.dataset.im;R()});
     md.querySelector("[data-qm]").onclick=()=>{q=Math.max(1,q-1);R()};md.querySelector("[data-qp]").onclick=()=>{q=Math.min(p.est||1,q+1);R()}};
   closeAll();R();md.classList.add("o");ov.classList.add("o");md.scrollTop=0}
 function checkout(){closeAll();const s=sub(),d=CUP?s*CUP/100:0,fr=s-d>=CFG.freteGratis?0:CFG.frete,t=s-d+fr;
