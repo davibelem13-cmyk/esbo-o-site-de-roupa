@@ -324,6 +324,8 @@ mk(17,"Chinelo Lança Perfume Logo LP","Chinelos",2,0,0,"",["39","40","41"],{nv:
 mk(18,"Chinelo Easy Plataforma Tiras Finas","Chinelos",2,0,0,"",["42"],{nv:1,t:TC,cores:[["Rosa","#D9A3A0",0],["Terracota","#9A4E3E",0]],d:"Chinelo Lança Perfume Easy com plataforma baixa, tiras finas e detalhe dourado. Lateral com a assinatura da marca."})];
 const PR={15:179.9,16:149.9,17:119.9,18:139.9,1:229.9,2:279.9,3:199.9,4:189.9,5:219.9,6:249.9,7:269.9,8:259.9,9:289.9,10:269.9,11:229.9,12:239.9,13:179.9,14:219.9};
 P.forEach(p=>p.p=PR[p.id]);
+/* Painel da loja: disponibilidade e preço vêm do banco. Desligado enquanto DB.url estiver vazio. */
+const DB={url:"",chave:"",loja:"vitrine"};
 const find=id=>P.find(p=>p.id==id);
 const S={cat:null,oc:null,q:"",fav:false};
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
@@ -349,10 +351,11 @@ $("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",
 $("#oc").innerHTML=OCS.map((o,i)=>`<button data-o2="${i}" class="${i?"":"on"}">${o}</button>`).join("");
 $("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("");
 /* cards */
-const card=p=>{const d=p.old?Math.round((1-p.p/p.old)*100):0;return `<article class="card"><div class="ph" data-p="${p.id}" style="${bg(p.g)}">${d?`<b class="tag">-${d}%</b>`:""}<button class="fv ${F.includes(p.id)?"on":""}" data-f="${p.id}" aria-label="Favoritar">&hearts;</button>${pa(p)}${pv(p)}</div><div class="in"><h3>${p.n}</h3><div class="pr"><b>${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small>${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros</small><button class="btn" data-p="${p.id}">${p.est?"Comprar":"Indisponível"}</button></div></article>`};
+const card=p=>{const d=p.old?Math.round((1-p.p/p.old)*100):0;return `<article class="card"><div class="ph" data-p="${p.id}" style="${bg(p.g)}">${!p.est?`<b class="tag">Esgotado</b>`:d?`<b class="tag">-${d}%</b>`:""}<button class="fv ${F.includes(p.id)?"on":""}" data-f="${p.id}" aria-label="Favoritar">&hearts;</button>${pa(p)}${pv(p)}</div><div class="in"><h3>${p.n}</h3><div class="pr"><b>${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small>${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros</small><button class="btn" data-p="${p.id}">${p.est?"Comprar":"Indisponível"}</button></div></article>`};
 let OC=0;
 function draw(){
   let l=P.filter(p=>(!S.cat||p.c==S.cat||p.tags.includes(S.cat)||(S.cat=="Novidades"&&p.nov)||(S.cat=="Outlet"&&p.old))&&(!S.fav||F.includes(p.id))&&(!S.q||p.n.toLowerCase().includes(S.q)));
+  l.sort((a,b)=>!a.est-!b.est);
   $("#g1").innerHTML=l.length?l.map(card).join(""):`<p class="ms">Nenhum produto encontrado.</p>`;
   $("#tD").textContent=S.fav?"Meus favoritos":S.cat||(S.q?"Resultados da busca":"Peças em destaque");
   $("#clr").hidden=!(S.cat||S.q||S.fav);
@@ -411,6 +414,10 @@ $("#clr").onclick=()=>{S.cat=null;S.q="";S.fav=false;$("#q").value="";draw()};
 $("#nlb").onclick=()=>{const v=$("#em").value;$("#nlm").textContent=/\S+@\S+\.\S+/.test(v)?"Cadastro recebido (demonstração).":"Digite um e-mail válido."};
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
 draw();cart();
+if(DB.url){const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
+  fetch(DB.url+"/rest/v1/produtos?select=id,disponivel,preco&loja=eq."+DB.loja,{headers:{apikey:DB.chave},signal:ac.signal,cache:"no-store"})
+  .then(r=>r.ok?r.json():[]).then(l=>{if(!Array.isArray(l))return;l.forEach(x=>{const p=find(x.id);if(!p)return;p.est=x.disponivel?8:0;if(+x.preco>0)p.p=+x.preco});
+    C=C.filter(i=>find(i.id)&&find(i.id).est);draw();cart()}).catch(()=>{})}
 /* vídeos dos produtos */
 (()=>{const toque=matchMedia("(hover: none)").matches;
 const io=toque&&new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,ph=v.parentElement;

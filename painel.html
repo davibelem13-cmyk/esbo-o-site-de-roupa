@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel da loja</title>
+<link rel="stylesheet" href="painel-arquivos/estilo.css">
+<script src="painel-arquivos/config.js"></script>
+<script src="painel-arquivos/supabase.js" defer></script>
+<script src="painel-arquivos/app.js" defer></script>
+</head>
+<body>
+<header class="topo">
+  <a href="./" class="voltar" aria-label="Voltar ao site">&larr; Site</a>
+  <h1 id="titulo">Painel da loja</h1>
+  <button id="sair" class="lk" hidden>Sair</button>
+</header>
+<main>
+  <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
+  <section id="t-desligado" class="caixa" hidden>
+    <h2>Painel ainda não ativado</h2>
+    <p>O painel fica pronto para ligar quando a loja contratar. Até lá o site usa as peças e preços fixos.</p>
+  </section>
+
+  <form id="t-login" class="caixa" hidden autocomplete="on">
+    <h2>Entrar</h2>
+    <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required minlength="8"></label>
+    <button class="btn" type="submit">Entrar</button>
+    <button class="lk" type="button" id="esqueci">Esqueci a senha</button>
+  </form>
+
+  <form id="t-codigo" class="caixa" hidden autocomplete="off">
+    <h2>Código de segurança</h2>
+    <p>Abra o aplicativo autenticador (Google Authenticator, Microsoft Authenticator ou similar) e digite o código de 6 números.</p>
+    <label>Código<input id="codigo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+    <button class="btn" type="submit">Confirmar</button>
+  </form>
+
+  <form id="t-cadastrar" class="caixa" hidden autocomplete="off">
+    <h2>Ativar o código de segurança</h2>
+    <p>Para proteger a loja, o painel pede um código do celular além da senha. Faça isso uma vez só:</p>
+    <ol>
+      <li>Instale o Google Authenticator ou Microsoft Authenticator no celular.</li>
+      <li>No aplicativo, toque em <b>+</b> e leia o QR code abaixo.</li>
+      <li>Digite o código de 6 números que aparecer.</li>
+    </ol>
+    <img id="qr" alt="QR code para o aplicativo autenticador" width="200" height="200">
+    <p class="mini">Sem câmera? Digite esta chave no aplicativo: <code id="segredo"></code></p>
+    <label>Código<input id="codigo2" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+    <button class="btn" type="submit">Ativar</button>
+  </form>
+
+  <form id="t-nova-senha" class="caixa" hidden>
+    <h2>Criar nova senha</h2>
+    <label>Nova senha (mínimo 12 caracteres)<input id="nova" type="password" autocomplete="new-password" minlength="12" required></label>
+    <button class="btn" type="submit">Salvar senha</button>
+  </form>
+
+  <section id="t-pecas" hidden>
+    <div class="barra">
+      <input id="busca" type="search" placeholder="Buscar peça" aria-label="Buscar peça">
+      <select id="filtro" aria-label="Filtrar">
+        <option value="">Todas</option>
+        <option value="1">Disponíveis</option>
+        <option value="0">Esgotadas</option>
+      </select>
+      <span id="contagem" class="mini"></span>
+    </div>
+    <ul id="lista" class="lista"></ul>
+    <details class="caixa hist">
+      <summary>Últimas mudanças</summary>
+      <ul id="historico"></ul>
+    </details>
+  </section>
+</main>
+</body>
+</html>
