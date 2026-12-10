@@ -109,7 +109,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .mp{aspect-ratio:3/4;cursor:zoom-in;transition:transform .3s}.mp.z{transform:scale(1.6);cursor:zoom-out}
 .mw{overflow:hidden}.th{display:flex;gap:.5rem;margin-top:.5rem}.th button{width:4rem;aspect-ratio:3/4;border:2px solid transparent;padding:0}.th .on{border-color:var(--ink)}
 .opt{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
-.opt button{min-width:2.6rem;padding:.45rem .8rem;border:1px solid var(--ln);background:none}.opt .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt button{min-width:2.6rem;padding:.45rem .8rem;border:1px solid var(--ln);background:none}.opt button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}.opt .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sw{width:2rem!important;height:2rem;min-width:0!important;border-radius:50%;padding:0!important}
 .x{background:none;border:0;font-size:1.6rem;line-height:1}
 .md .x{position:absolute;top:.5rem;right:.8rem}
@@ -324,8 +324,69 @@ mk(17,"Chinelo Lança Perfume Logo LP","Chinelos",2,0,0,"",["39","40","41"],{nv:
 mk(18,"Chinelo Easy Plataforma Tiras Finas","Chinelos",2,0,0,"",["42"],{nv:1,t:TC,cores:[["Rosa","#D9A3A0",0],["Terracota","#9A4E3E",0]],d:"Chinelo Lança Perfume Easy com plataforma baixa, tiras finas e detalhe dourado. Lateral com a assinatura da marca."})];
 const PR={15:179.9,16:149.9,17:119.9,18:139.9,1:229.9,2:279.9,3:199.9,4:189.9,5:219.9,6:249.9,7:269.9,8:259.9,9:289.9,10:269.9,11:229.9,12:239.9,13:179.9,14:219.9};
 P.forEach(p=>p.p=PR[p.id]);
-/* Painel da loja: disponibilidade e preço vêm do banco. Desligado enquanto DB.url estiver vazio. */
-const DB={url:"",chave:"",loja:"vitrine"};
+/* Catálogo: de onde vêm peças, preços e estoque.
+   tipo "fixo": as peças acima (como hoje). "supabase": painel da loja (estoque por cor e tamanho).
+   "shopify": loja Shopify (Storefront API, token PÚBLICO de vitrine). Se a fonte falhar, o site segue com as peças fixas. */
+const FONTE={tipo:"fixo",
+  supabase:{url:"",chave:"",loja:"vitrine"},
+  shopify:{dominio:"",token:"",versao:"2026-10",checkout:"whatsapp"}};
+const FIX=new Set(P.map(p=>p.id)),HANDLE={};P.forEach(p=>HANDLE[p.n.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")]=p.id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okUrl=u=>typeof u=="string"&&(/^https:\/\/[^\s"'<>`]+$/.test(u)||/^assets\/[\w\/.-]+$/.test(u))?u:"";
+const tmb=u=>/cdn\.shopify\.com/.test(u)?u+(u.includes("?")?"&":"?")+"width=480":u.slice(0,u.lastIndexOf("/"))+"/t/"+u.slice(u.lastIndexOf("/")+1);
+/* o: {id,n,c,o,p,old,tags,best,nov,d,vid,fotos,vars:[{id,sid,cor,hex,foto,tam,est,p}]} -> peça no formato do site */
+function montar(o){
+  const fotos=(o.fotos||[]).map(okUrl).filter(Boolean),cores=[],t=[],vr={};
+  o.vars.forEach(v=>{const cn=v.cor||"Única",tn=v.tam||"Único";
+    if(!cores.some(c=>c[0]==esc(cn)))cores.push([esc(cn),/^#[0-9a-f]{6}$/i.test(v.hex||"")?v.hex:"#8A7F72",v.foto!=null&&v.foto<fotos.length?v.foto:null]);
+    if(!t.includes(esc(tn)))t.push(esc(tn));
+    vr[esc(cn)+"|"+esc(tn)]={id:v.id,sid:v.sid,est:Math.max(0,v.est|0),p:+v.p>0?+v.p:0}});
+  const est=Object.values(vr).reduce((s,v)=>s+v.est,0);
+  return {id:o.id,n:esc(o.n),c:esc(o.c),o:o.o,p:+o.p,old:+o.old>+o.p?+o.old:0,g:["#16130F","#2E2619"],cores,t,est,best:o.best,nov:o.nov,
+    tags:(o.tags||[]).map(esc),d:esc(o.d),vid:okUrl(o.vid),img:fotos[0]?tmb(fotos[0]):"",fotos,vr}}
+function doSupabase(){const s=FONTE.supabase,h={headers:{apikey:s.chave},cache:"no-store"},u=s.url+"/rest/v1/";
+  return Promise.all([
+    fetch(u+"loja_produtos?select=id,titulo,categoria,ocasiao,preco,preco_antigo,tags,destaque,novidade,descricao,video,fotos&order=ordem,id&loja=eq."+s.loja,h).then(r=>r.ok?r.json():Promise.reject(r.status)),
+    fetch(u+"loja_variantes?select=id,produto_id,cor,cor_hex,foto_idx,tamanho,preco,estoque&order=ordem,id&loja=eq."+s.loja,h).then(r=>r.ok?r.json():Promise.reject(r.status))
+  ]).then(([ps,vs])=>ps.map(p=>({id:p.id,n:p.titulo,c:p.categoria,o:p.ocasiao,p:p.preco,old:p.preco_antigo,tags:p.tags,best:p.destaque,nov:p.novidade,d:p.descricao,vid:p.video,fotos:p.fotos,
+    vars:vs.filter(v=>v.produto_id==p.id).map(v=>({id:v.id,cor:v.cor,hex:v.cor_hex,foto:v.foto_idx,tam:v.tamanho,est:v.estoque,p:v.preco}))})).filter(p=>p.vars.length))}
+const OCK=["trabalho","festas","casuais","noite","especiais"];
+const slugT=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function doShopify(){const s=FONTE.shopify;
+  const q=`{products(first:100,sortKey:CREATED_AT){nodes{handle title description productType tags
+    options{name optionValues{name swatch{color}}}
+    media(first:20){nodes{mediaContentType ...on MediaImage{image{url}} ...on Video{sources{url mimeType}}}}
+    variants(first:100){nodes{id availableForSale quantityAvailable selectedOptions{name value} price{amount} compareAtPrice{amount} image{url}}}}}}`;
+  return fetch("https://"+s.dominio+"/api/"+s.versao+"/graphql.json",{method:"POST",cache:"no-store",
+    headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":s.token},body:JSON.stringify({query:q})})
+  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(!j.data)return Promise.reject(j.errors);let n=1000;
+    return j.data.products.nodes.map(p=>{
+      const tg=p.tags.map(slugT),fotos=[],vid=[];
+      p.media.nodes.forEach(m=>{if(m.image)fotos.push(m.image.url);if(m.sources){const v=m.sources.find(x=>x.mimeType=="video/mp4");if(v)vid.push(v.url)}});
+      const oc=p.options.find(o=>/^(cor|color|colour)$/i.test(o.name)),ot=p.options.find(o=>/^(tamanho|size|tam)$/i.test(o.name));
+      const hex=c=>{const v=oc&&oc.optionValues.find(x=>x.name==c);return v&&v.swatch&&v.swatch.color||""};
+      const vars=p.variants.nodes.map(v=>{const so=n=>{const x=v.selectedOptions.find(o=>o.name==n);return x?x.value:""};
+        const cor=oc?so(oc.name):"",fi=v.image?fotos.indexOf(v.image.url):-1;
+        return {id:null,sid:v.id.split("/").pop(),cor,hex:hex(cor),foto:fi>=0?fi:null,tam:ot?so(ot.name):"",
+          est:v.quantityAvailable!=null?v.quantityAvailable:(v.availableForSale?5:0),p:+v.price.amount,old:v.compareAtPrice?+v.compareAtPrice.amount:0}});
+      const preco=Math.min(...vars.map(v=>v.p)),antigo=Math.max(0,...vars.map(v=>v.old));
+      vars.forEach(v=>{if(v.p==preco)v.p=0});
+      const o=tg.find(t=>t.startsWith("ocasiao-")),cats=CATS.filter(c=>tg.includes(slugT(c))&&c!=p.productType);
+      return {id:HANDLE[p.handle]||n++,n:p.title,c:p.productType,o:o?OCK.indexOf(o.slice(8)):null,p:preco,old:antigo,tags:cats,
+        best:tg.includes("destaque"),nov:tg.includes("novidade"),d:p.description,vid:vid[0]||"",fotos,vars}}).filter(p=>p.vars.length&&p.p>0)})}
+function carregarCatalogo(){
+  const f=FONTE.tipo=="supabase"&&FONTE.supabase.url?doSupabase:FONTE.tipo=="shopify"&&FONTE.shopify.dominio?doShopify:null;if(!f)return;
+  const ac=new Promise((_,n)=>setTimeout(()=>n("tempo"),7000));
+  Promise.race([f(),ac]).then(l=>{if(!Array.isArray(l)||!l.length)return;
+    P.length=0;l.forEach(o=>P.push(montar(o)));
+    C=C.filter(i=>{const p=find(i.id),v=p&&p.vr[i.cor+"|"+i.tam];if(!v||!v.est)return false;i.q=Math.min(i.q,v.est);return true});
+    blocos();draw();cart();
+    if(window.__pid&&find(window.__pid)&&!md.classList.contains("o"))openP(+window.__pid)}).catch(()=>{})}
+/* preço da unidade (cor/tamanho pode ter preço próprio) e quanto dá para pedir */
+const vv=i=>{const p=find(i.id);return p&&p.vr?p.vr[i.cor+"|"+i.tam]:null};
+const up=i=>{const v=vv(i);return v&&v.p||find(i.id).p};
+const maxQ=i=>{const p=find(i.id),v=vv(i);return p&&p.vr?(v?v.est:0):(p&&p.est||99)};
+const semEst=(p,c,t)=>!!p.vr&&!((p.vr[c+"|"+t]||{}).est>0);
 const find=id=>P.find(p=>p.id==id);
 const S={cat:null,oc:null,q:"",fav:false};
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
@@ -340,16 +401,17 @@ const SH={dress:"M112 58L132 58Q150 88 168 58L188 58L196 168L262 362Q150 390 38 
 const K=["","dress","pants","top","skirt","set","jump","dress","shorts","top","shorts","bag","top"];
 const HC=["","#7A3B4D","#2E3B4E","#F4EEE6","#8B6B4F","#55664F","#3B2F2A","#14110F","#B88A5E","#E9E1D3","#4F6D8A","#6B4A3A","#1F1A17"];
 const art=(k,c,v=0,m="slice")=>{const t=v==1?"translate(-75 -80) scale(1.5)":v==2?"translate(300 0) scale(-1 1)":"",d=SH[k];return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid ${m}" aria-hidden="true"><ellipse cx="150" cy="384" rx="95" ry="7" fill="rgba(0,0,0,.14)"/><g transform="${t}"><g transform="translate(0 ${k=="shorts"?70:0})"><path d="${d}" fill="${c}" stroke="rgba(0,0,0,.22)" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="${d}" fill="url(#sh)" fill-rule="evenodd"/></g></g></svg>`};
-const pa=(p,v=0)=>p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;${v==1?"transform:scale(1.5);transform-origin:50% 25%":""}">`:art(K[p.id],HC[p.id],v);
+const pa=(p,v=0)=>p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;${v==1?"transform:scale(1.5);transform-origin:50% 25%":""}">`:art(K[p.id]||"dress",HC[p.id]||"#3B2F2A",v);
 const pv=p=>p.vid?`<video class="pv" src="${p.vid}" muted loop playsinline preload="none" poster="${p.img}" aria-hidden="true"></video><span class="pl" aria-hidden="true">&#9654;</span>`:"";
 /* menu */
 $("#nav").innerHTML=`<button class="mn" id="bm">&#9776; Categorias</button>`+CATS.map(c=>`<button data-c="${c}">${c}</button>`).join("");
 $("#mg").innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join("");
 $("#bm").onclick=()=>$("#mega").classList.toggle("o");
 /* blocos */
-$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#16130F">${pa(find(id))}<span>${c}</span></button>`).join("");
+function blocos(){$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].map(([c,id])=>{const p=find(id)||P.find(x=>x.c==c||x.tags.includes(c)||(c=="Novidades"&&x.nov))||P[0];return `<button class="ct" data-c="${c}" style="background:#16130F">${pa(p)}<span>${c}</span></button>`}).join("");
 $("#oc").innerHTML=OCS.map((o,i)=>`<button data-o2="${i}" class="${i?"":"on"}">${o}</button>`).join("");
-$("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("");
+$("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("")}
+blocos();
 /* cards */
 const card=p=>{const d=p.old?Math.round((1-p.p/p.old)*100):0;return `<article class="card"><div class="ph" data-p="${p.id}" style="${bg(p.g)}">${!p.est?`<b class="tag">Esgotado</b>`:d?`<b class="tag">-${d}%</b>`:""}<button class="fv ${F.includes(p.id)?"on":""}" data-f="${p.id}" aria-label="Favoritar">&hearts;</button>${pa(p)}${pv(p)}</div><div class="in"><h3>${p.n}</h3><div class="pr"><b>${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small>${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros</small><button class="btn" data-p="${p.id}">${p.est?"Comprar":"Indisponível"}</button></div></article>`};
 let OC=0;
@@ -365,10 +427,10 @@ function draw(){
   $("#nF").textContent=F.length;
 }
 /* carrinho */
-const sub=()=>C.reduce((s,i)=>s+find(i.id).p*i.q,0);
+const sub=()=>C.reduce((s,i)=>s+up(i)*i.q,0);
 function cart(){
   $("#nC").textContent=C.reduce((s,i)=>s+i.q,0);sv("ec",C);
-  $("#cb").innerHTML=C.length?C.map((i,k)=>{const p=find(i.id);return `<div class="ci"><div class="ph" style="${bg(p.g)}">${pa(p)}</div><div><h4>${p.n}</h4><small>${i.cor} · ${i.tam}</small><div class="rw"><span class="q"><button data-m="${k}" aria-label="Menos">&minus;</button><span>${i.q}</span><button data-a="${k}" aria-label="Mais">+</button></span><b>${fm(p.p*i.q)}</b></div><button class="lk" data-r="${k}">Remover</button></div></div>`}).join(""):`<p class="ms">Seu carrinho está vazio.</p>`;
+  $("#cb").innerHTML=C.length?C.map((i,k)=>{const p=find(i.id);return `<div class="ci"><div class="ph" style="${bg(p.g)}">${pa(p)}</div><div><h4>${p.n}</h4><small>${i.cor} · ${i.tam}</small><div class="rw"><span class="q"><button data-m="${k}" aria-label="Menos">&minus;</button><span>${i.q}</span><button data-a="${k}" aria-label="Mais">+</button></span><b>${fm(up(i)*i.q)}</b></div><button class="lk" data-r="${k}">Remover</button></div></div>`}).join(""):`<p class="ms">Seu carrinho está vazio.</p>`;
   const s=sub(),d=CUP?s*CUP/100:0,t=s-d;
   $("#cf").innerHTML=C.length?`<div class="cp"><input id="cu" placeholder="Cupom (ex.: VITRINE10)" aria-label="Cupom"><button class="btn ol" id="ca">Aplicar</button></div><div class="rw"><span>Subtotal</span><span>${fm(s)}</span></div>${CUP?`<div class="rw"><span>Cupom (${CUP}%)</span><span>-${fm(d)}</span></div>`:""}<div class="rw t"><span>Total</span><span>${fm(t)}</span></div><small class="ms">${fm(t*(1-CFG.pix/100))} no Pix (${CFG.pix}% off)</small><button class="btn" id="fin">Enviar pedido pelo WhatsApp</button><button class="btn ol" data-cl>Continuar comprando</button><small class="ms" id="cm"></small>`:"";
 }
@@ -376,22 +438,30 @@ function cart(){
 const ov=$("#ov"),dw=$("#dw"),md=$("#md");
 function closeAll(){dw.classList.remove("o");md.classList.remove("o");ov.classList.remove("o");$("#mega").classList.remove("o")}
 function openCart(){closeAll();cart();dw.classList.add("o");ov.classList.add("o")}
-function openP(id){const p=find(id);const CL=p.cores;let cor=0,tam=null,q=1,im=0;const G=[...(p.vid?[{v:p.vid}]:[]),...p.fotos.filter(f=>!p.vid||f.includes("/f")).map(f=>({f}))];
+function openP(id){const p=find(id);const CL=p.cores;let cor=0,tam=null,q=1,im=0;const G=[...(p.vid?[{v:p.vid}]:[]),...p.fotos.filter(f=>!(p.vid&&/\/p\d+\.webp$/.test(f))).map(f=>({f}))];
   const rel=P.filter(r=>r.id!=id&&(r.c==p.c||r.o==p.o)).slice(0,3);
-  const R=()=>{md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#16130F">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#16130F" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros · ${fm(p.p*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> ${p.t==TM?`<button class="lk" id="gm">Guia de medidas</button>`:""}<div class="opt">${p.t.map(t=>`<button data-t="${t}" class="${t==tam?"on":""}">${t}</button>`).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${p.est?`Em estoque (${p.est} un.)`:"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div><h3 style="margin:2rem 0 1rem">Combina com</h3><div class="gr">${rel.map(card).join("")}</div>`;
+  const R=()=>{const vk=p.vr&&tam?p.vr[CL[cor][0]+"|"+tam]:null,ev=p.vr&&tam?(vk?vk.est:0):p.est,pu=vk&&vk.p||p.p;md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#16130F">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#16130F" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(pu)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(pu/CFG.parc)} sem juros · ${fm(pu*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> ${p.t==TM?`<button class="lk" id="gm">Guia de medidas</button>`:""}<div class="opt">${p.t.map(t=>{const z=semEst(p,CL[cor][0],t);return `<button data-t="${t}" class="${t==tam?"on":""}"${z?` disabled title="Esgotado" aria-label="${t} (esgotado)"`:""}>${t}</button>`}).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${ev?`Em estoque (${ev} un.)`:tam?"Esgotado nesta cor e tamanho":"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div><h3 style="margin:2rem 0 1rem">Combina com</h3><div class="gr">${rel.map(card).join("")}</div>`;
     if(!G[im].v)$("#mp").onclick=()=>$("#mp").classList.toggle("z");if($("#gm"))$("#gm").onclick=()=>{$("#gmt").hidden=!$("#gmt").hidden};
-    const add=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return false}const k=C.find(i=>i.id==id&&i.cor==CL[cor][0]&&i.tam==tam);k?k.q+=q:C.push({id,cor:CL[cor][0],tam,q});cart();return true};
+    const add=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return false}const k=C.find(i=>i.id==id&&i.cor==CL[cor][0]&&i.tam==tam),m=maxQ({id,cor:CL[cor][0],tam});if(k&&k.q+q>m){$("#pm").textContent=`Só temos ${m} un. desta cor e tamanho.`;return false}k?k.q+=q:C.push({id,cor:CL[cor][0],tam,q});cart();return true};
     $("#ad").onclick=()=>{if(add()){$("#pm").textContent="Adicionado ao carrinho.";}};$("#bn").onclick=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return}wa([{id,cor:CL[cor][0],tam,q}])};
-    md.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{cor=+b.dataset.co;if(CL[cor][2]!=null)im=CL[cor][2];R()});md.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tam=b.dataset.t;R()});md.querySelectorAll("[data-im]").forEach(b=>b.onclick=()=>{im=+b.dataset.im;R()});
-    md.querySelector("[data-qm]").onclick=()=>{q=Math.max(1,q-1);R()};md.querySelector("[data-qp]").onclick=()=>{q=Math.min(p.est||1,q+1);R()}};
+    md.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{cor=+b.dataset.co;if(CL[cor][2]!=null)im=CL[cor][2];if(tam&&semEst(p,CL[cor][0],tam))tam=null;R()});md.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tam=b.dataset.t;q=Math.max(1,Math.min(q,maxQ({id,cor:CL[cor][0],tam})));R()});md.querySelectorAll("[data-im]").forEach(b=>b.onclick=()=>{im=+b.dataset.im;R()});
+    md.querySelector("[data-qm]").onclick=()=>{q=Math.max(1,q-1);R()};md.querySelector("[data-qp]").onclick=()=>{q=Math.min(ev||1,q+1);R()}};
   closeAll();R();md.classList.add("o");ov.classList.add("o");md.scrollTop=0}
 function checkout(){closeAll();const s=sub(),d=CUP?s*CUP/100:0,fr=s-d>=CFG.freteGratis?0:CFG.frete,t=s-d+fr;
-  md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><h2>Finalizar compra</h2><div class="pg"><div class="in2"><b>Identificação</b><input id="k1" placeholder="Nome completo"><input id="k2" type="email" placeholder="E-mail"><b>Endereço de entrega</b><input id="k3" placeholder="CEP" value="${CEP}"><input id="k4" placeholder="Rua, número e bairro"><input id="k5" placeholder="Cidade e estado"><b>Pagamento</b><select id="k6"><option>Pix (${CFG.pix}% off)</option><option>Cartão em até ${CFG.parc}x</option></select></div><div><b>Resumo do pedido</b>${C.map(i=>`<div class="rw"><span>${i.q}x ${find(i.id).n} (${i.tam})</span><span>${fm(find(i.id).p*i.q)}</span></div>`).join("")}<div class="rw"><span>Frete</span><span>${fr?fm(fr):"Grátis"}</span></div><div class="rw t"><span>Total</span><span>${fm(t)}</span></div><div class="in2"><button class="btn" id="ok">Confirmar pedido</button><span class="ms" id="km"></span></div><p class="ms">Protótipo: o pagamento e o frete reais exigem integração com um provedor (via servidor).</p></div></div>`;
+  md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><h2>Finalizar compra</h2><div class="pg"><div class="in2"><b>Identificação</b><input id="k1" placeholder="Nome completo"><input id="k2" type="email" placeholder="E-mail"><b>Endereço de entrega</b><input id="k3" placeholder="CEP" value="${CEP}"><input id="k4" placeholder="Rua, número e bairro"><input id="k5" placeholder="Cidade e estado"><b>Pagamento</b><select id="k6"><option>Pix (${CFG.pix}% off)</option><option>Cartão em até ${CFG.parc}x</option></select></div><div><b>Resumo do pedido</b>${C.map(i=>`<div class="rw"><span>${i.q}x ${find(i.id).n} (${i.tam})</span><span>${fm(up(i)*i.q)}</span></div>`).join("")}<div class="rw"><span>Frete</span><span>${fr?fm(fr):"Grátis"}</span></div><div class="rw t"><span>Total</span><span>${fm(t)}</span></div><div class="in2"><button class="btn" id="ok">Confirmar pedido</button><span class="ms" id="km"></span></div><p class="ms">Protótipo: o pagamento e o frete reais exigem integração com um provedor (via servidor).</p></div></div>`;
   md.classList.add("o");ov.classList.add("o");
   $("#ok").onclick=()=>{if(!$("#k1").value||!$("#k2").value||!$("#k4").value){$("#km").textContent="Preencha nome, e-mail e endereço.";return}md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><h2>Pedido recebido</h2><p>Obrigada, ${$("#k1").value.replace(/[<>&"']/g,"")}! Este é um pedido de demonstração e nenhum pagamento foi feito.</p><button class="btn" data-cl>Voltar à loja</button>`;C=[];CUP=null;cart()}}
 const WA="5587991704414";
-function wa(items){const l=items.map(i=>{const p=find(i.id);return `• ${i.q}x ${p.n}\n   Foto: https://vitrine-moda-steel.vercel.app/foto/${p.id}\n   Cor: ${i.cor} | Tamanho: ${i.tam}\n   Valor: ${fm(p.p*i.q)}`});const s=items.reduce((a,i)=>a+find(i.id).p*i.q,0),d=items===C&&CUP?s*CUP/100:0;
-  const m=`Olá! Quero fazer um pedido:\n\n${l.join("\n")}\n\n`+(d?`Cupom ${CUP}%: -${fm(d)}\n`:"")+`Total: ${fm(s-d)}`;
+const novoCod=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(6));return Array.from(r,x=>a[x%a.length]).join("")};
+/* avisa o painel da loja (pedido aparece na aba Pedidos); não atrasa a abertura do WhatsApp */
+function registrar(items,cod){const s=FONTE.supabase;try{fetch(s.url+"/rest/v1/rpc/registrar_pedido",{method:"POST",keepalive:true,headers:{apikey:s.chave,"Content-Type":"application/json"},
+  body:JSON.stringify({p_loja:s.loja,p_codigo:cod,p_itens:items.map(i=>({variante_id:(vv(i)||{}).id,qtd:i.q})).filter(x=>x.variante_id)})}).catch(()=>{})}catch(e){}}
+function wa(items){
+  if(FONTE.tipo=="shopify"&&FONTE.shopify.checkout=="shopify"&&items.every(i=>vv(i)&&vv(i).sid)){
+    const a=document.createElement("a");a.href="https://"+FONTE.shopify.dominio+"/cart/"+items.map(i=>vv(i).sid+":"+i.q).join(",");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();return}
+  const cod=FONTE.tipo=="supabase"&&FONTE.supabase.url?novoCod():"";if(cod)registrar(items,cod);
+  const l=items.map(i=>{const p=find(i.id);return `• ${i.q}x ${p.n}\n   Foto: https://vitrine-moda-steel.vercel.app/${FIX.has(p.id)?"foto/"+p.id:"?p="+p.id}\n   Cor: ${i.cor} | Tamanho: ${i.tam}\n   Valor: ${fm(up(i)*i.q)}`});const s=items.reduce((a,i)=>a+up(i)*i.q,0),d=items===C&&CUP?s*CUP/100:0;
+  const m=`Olá! Quero fazer um pedido${cod?" (nº "+cod+")":""}:\n\n${l.join("\n")}\n\n`+(d?`Cupom ${CUP}%: -${fm(d)}\n`:"")+`Total: ${fm(s-d)}`;
   const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 /* eventos */
 document.addEventListener("click",e=>{const t=e.target,g=a=>t.closest("["+a+"]");let x;
@@ -401,7 +471,7 @@ document.addEventListener("click",e=>{const t=e.target,g=a=>t.closest("["+a+"]")
   if(x=g("data-o2")){OC=+x.dataset.o2;document.querySelectorAll("#oc button").forEach(b=>b.classList.toggle("on",b==x));draw();return}
   if(g("data-cl")||t==ov){closeAll();return}
   if(x=g("data-m")){const i=C[+x.dataset.m];i.q--;if(i.q<1)C.splice(+x.dataset.m,1);cart();return}
-  if(x=g("data-a")){C[+x.dataset.a].q++;cart();return}
+  if(x=g("data-a")){const i=C[+x.dataset.a];if(i.q<maxQ(i))i.q++;cart();return}
   if(x=g("data-r")){C.splice(+x.dataset.r,1);cart();return}
   if(t.id=="ca"){const v=CFG.cupons[$("#cu").value.trim().toUpperCase()];CUP=v||null;cart();$("#cm").textContent=v?"Cupom aplicado.":"Cupom inválido.";return}
   
@@ -414,10 +484,7 @@ $("#clr").onclick=()=>{S.cat=null;S.q="";S.fav=false;$("#q").value="";draw()};
 $("#nlb").onclick=()=>{const v=$("#em").value;$("#nlm").textContent=/\S+@\S+\.\S+/.test(v)?"Cadastro recebido (demonstração).":"Digite um e-mail válido."};
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
 draw();cart();
-if(DB.url){const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
-  fetch(DB.url+"/rest/v1/produtos?select=id,disponivel,preco&loja=eq."+DB.loja,{headers:{apikey:DB.chave},signal:ac.signal,cache:"no-store"})
-  .then(r=>r.ok?r.json():[]).then(l=>{if(!Array.isArray(l))return;l.forEach(x=>{const p=find(x.id);if(!p)return;p.est=x.disponivel?8:0;if(+x.preco>0)p.p=+x.preco});
-    C=C.filter(i=>find(i.id)&&find(i.id).est);draw();cart()}).catch(()=>{})}
+carregarCatalogo();
 /* vídeos dos produtos */
 (()=>{const toque=matchMedia("(hover: none)").matches;
 const io=toque&&new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,ph=v.parentElement;
@@ -433,7 +500,7 @@ ligar();new MutationObserver(ligar).observe(document.body,{childList:true,subtre
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 if(location.hash){history.replaceState(null,"",location.pathname+location.search)}
 /* link da foto da peça (mensagem do WhatsApp) abre a peça: ?p=ID */
-{const pid=new URLSearchParams(location.search).get("p");if(pid&&find(pid)){history.replaceState(null,"",location.pathname);addEventListener("load",()=>setTimeout(()=>openP(+pid),300))}}
+{const pid=new URLSearchParams(location.search).get("p");if(pid&&/^\d+$/.test(pid)){history.replaceState(null,"",location.pathname);if(find(pid))addEventListener("load",()=>setTimeout(()=>openP(+pid),300));else window.__pid=pid}}
 addEventListener("load",()=>scrollTo(0,0));
 document.querySelector(".logo").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:"smooth"})});
 document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector("#prod").scrollIntoView({behavior:"smooth"})}));

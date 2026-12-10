@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="painel-arquivos/estilo.css">
 <script src="painel-arquivos/config.js"></script>
 <script src="painel-arquivos/supabase.js" defer></script>
+<script src="painel-arquivos/shopify.js" defer></script>
 <script src="painel-arquivos/app.js" defer></script>
 </head>
 <body>
@@ -60,22 +61,181 @@
     <button class="btn" type="submit">Salvar senha</button>
   </form>
 
-  <section id="t-pecas" hidden>
-    <div class="barra">
-      <input id="busca" type="search" placeholder="Buscar peça" aria-label="Buscar peça">
-      <select id="filtro" aria-label="Filtrar">
-        <option value="">Todas</option>
-        <option value="1">Disponíveis</option>
-        <option value="0">Esgotadas</option>
-      </select>
-      <span id="contagem" class="mini"></span>
+  <section id="t-gestao" hidden>
+    <div id="resumo" class="resumo" aria-label="Resumo da loja"></div>
+    <nav class="abas" role="tablist" aria-label="Seções do painel">
+      <button role="tab" data-aba="pecas" aria-selected="true">Peças</button>
+      <button role="tab" data-aba="estoque" aria-selected="false">Estoque</button>
+      <button role="tab" data-aba="pedidos" aria-selected="false">Pedidos <span id="n-pedidos" class="bolha" hidden></span></button>
+      <button role="tab" data-aba="historico" aria-selected="false">Histórico</button>
+      <button role="tab" data-aba="shopify" aria-selected="false">Shopify</button>
+    </nav>
+
+    <div id="aba-pecas" class="aba">
+      <div class="barra">
+        <input id="busca" type="search" placeholder="Buscar peça, cor ou SKU" aria-label="Buscar peça">
+        <select id="f-cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+        <select id="f-status" aria-label="Situação">
+          <option value="">Todas</option>
+          <option value="ativo">No site</option>
+          <option value="rascunho">Rascunho (escondida)</option>
+          <option value="arquivado">Arquivada</option>
+          <option value="esgotado">Esgotadas</option>
+          <option value="baixo">Estoque baixo</option>
+        </select>
+        <button class="btn" id="nova">+ Nova peça</button>
+      </div>
+      <ul id="lista" class="lista"></ul>
     </div>
-    <ul id="lista" class="lista"></ul>
-    <details class="caixa hist">
-      <summary>Últimas mudanças</summary>
-      <ul id="historico"></ul>
-    </details>
+
+    <div id="aba-estoque" class="aba" hidden>
+      <div class="barra">
+        <input id="busca-est" type="search" placeholder="Buscar peça, cor, tamanho ou SKU" aria-label="Buscar no estoque">
+        <select id="f-est" aria-label="Filtrar estoque">
+          <option value="">Tudo</option>
+          <option value="baixo">Baixo ou zerado</option>
+          <option value="zero">Zerado</option>
+        </select>
+        <button class="btn ol" id="contagem">Contagem (digitar quantidades)</button>
+      </div>
+      <p class="mini">Toque em <b>Entrada</b> quando chegar mercadoria, <b>Venda</b> quando vender fora do site, <b>Ajustar</b> para corrigir o número. Tudo fica registrado.</p>
+      <div id="contagem-barra" class="barra fixa" hidden>
+        <span class="mini">Digite a quantidade contada de cada item. Só os números alterados são salvos.</span>
+        <button class="btn" id="salvar-contagem">Salvar contagem</button>
+        <button class="lk" id="cancelar-contagem">Cancelar</button>
+      </div>
+      <div id="tabela-estoque"></div>
+      <details class="caixa larga">
+        <summary>Últimas entradas e saídas</summary>
+        <ul id="movimentos" class="registro"></ul>
+      </details>
+    </div>
+
+    <div id="aba-pedidos" class="aba" hidden>
+      <p class="mini">Pedidos enviados pelo WhatsApp do site. Quando a venda acontecer, toque em <b>Confirmar venda</b>: o estoque baixa sozinho.</p>
+      <div class="barra">
+        <select id="f-pedidos" aria-label="Filtrar pedidos">
+          <option value="novo">Novos</option>
+          <option value="confirmado">Vendidos</option>
+          <option value="cancelado">Cancelados</option>
+        </select>
+      </div>
+      <ul id="pedidos" class="lista"></ul>
+    </div>
+
+    <div id="aba-historico" class="aba" hidden>
+      <ul id="historico" class="registro"></ul>
+    </div>
+
+    <div id="aba-shopify" class="aba" hidden>
+      <div class="caixa larga">
+        <h2>Levar a loja para a Shopify</h2>
+        <p>O catálogo daqui já está no formato da Shopify: cada peça vira um produto, cada cor e tamanho vira uma variante com o seu estoque e SKU.</p>
+        <ol>
+          <li>Baixe o arquivo abaixo.</li>
+          <li>Na Shopify: <b>Produtos &rarr; Importar</b>, escolha o arquivo e confirme.</li>
+          <li>As fotos são puxadas do endereço do site, então o site precisa estar no ar.</li>
+        </ol>
+        <label class="linha"><input type="checkbox" id="sh-rascunho"> Incluir rascunhos e arquivadas</label>
+        <button class="btn" id="baixar-shopify">Baixar CSV para a Shopify</button>
+        <button class="btn ol" id="baixar-estoque">Baixar planilha de estoque</button>
+        <p class="mini" id="sh-info"></p>
+      </div>
+    </div>
   </section>
+
+  <section id="editor" class="editor" hidden aria-labelledby="ed-titulo">
+    <form id="f-peca" novalidate>
+      <div class="ed-topo">
+        <h2 id="ed-titulo">Nova peça</h2>
+        <button type="button" class="lk" id="ed-fechar">Fechar</button>
+      </div>
+      <fieldset>
+        <legend>Peça</legend>
+        <label>Nome<input id="ed-nome" required maxlength="160"></label>
+        <label>Descrição<textarea id="ed-desc" rows="4" maxlength="4000"></textarea></label>
+        <div class="grade2">
+          <label>Categoria principal<input id="ed-cat" list="lista-cats" maxlength="60" required></label>
+          <label>Ocasião<select id="ed-oc"><option value="">Nenhuma</option></select></label>
+        </div>
+        <div><span class="mini">Aparece também em:</span><div id="ed-tags" class="chips"></div></div>
+        <div class="grade3">
+          <label>Preço (R$)<input id="ed-preco" type="number" min="0.01" max="99999" step="0.01" inputmode="decimal" required></label>
+          <label>Preço antigo (promoção)<input id="ed-antigo" type="number" min="0.01" max="99999" step="0.01" inputmode="decimal"></label>
+          <label>Custo (só você vê)<input id="ed-custo" type="number" min="0" max="99999" step="0.01" inputmode="decimal"></label>
+        </div>
+        <div class="grade3">
+          <label>Situação<select id="ed-status"><option value="ativo">No site</option><option value="rascunho">Rascunho (escondida)</option><option value="arquivado">Arquivada</option></select></label>
+          <label>Peso (gramas, para frete)<input id="ed-peso" type="number" min="0" max="50000" step="1" inputmode="numeric"></label>
+          <label>Marca / fornecedor<input id="ed-forn" maxlength="80"></label>
+        </div>
+        <div class="linhas">
+          <label class="linha"><input type="checkbox" id="ed-dest"> Mais vendidos</label>
+          <label class="linha"><input type="checkbox" id="ed-novo"> Novidade</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fotos e vídeo</legend>
+        <p class="mini">A primeira foto é a da vitrine. Use as setas para mudar a ordem.</p>
+        <ul id="ed-fotos" class="fotos"></ul>
+        <label class="btn ol arquivo">+ Adicionar fotos<input id="ed-upload" type="file" accept="image/*" multiple></label>
+        <div class="grade2">
+          <label>Vídeo (opcional)<input id="ed-video" maxlength="500" placeholder="nenhum"></label>
+          <label class="btn ol arquivo">Enviar vídeo MP4 (até 25 MB)<input id="ed-upvideo" type="file" accept="video/mp4"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cores, tamanhos e estoque</legend>
+        <div class="grade2">
+          <label>Tamanhos<select id="ed-grade">
+            <option value="roupa">Roupa: P, M, G, GG</option>
+            <option value="calcado">Calçado: 33/34 a 39/40</option>
+            <option value="unico">Tamanho único</option>
+            <option value="outro">Outros (digitar)</option>
+          </select></label>
+          <label>Tamanhos desta peça (separe por vírgula)<input id="ed-tams" placeholder="P, M, G, GG"></label>
+        </div>
+        <div id="ed-cores" class="cores"></div>
+        <button type="button" class="lk" id="ed-addcor">+ Adicionar cor</button>
+        <div id="ed-variantes"></div>
+        <p class="mini">O estoque de itens já cadastrados muda pela aba <b>Estoque</b> (fica registrado). Aqui você define o estoque só de combinações novas.</p>
+      </fieldset>
+
+      <details>
+        <summary class="mini">Avançado (Shopify)</summary>
+        <label>Endereço na loja (handle)<input id="ed-handle" maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+        <label>ID do produto na Shopify<input id="ed-shopify" maxlength="80" placeholder="preenchido ao ligar a Shopify"></label>
+      </details>
+
+      <div class="ed-acoes">
+        <button class="btn" type="submit" id="ed-salvar">Salvar peça</button>
+        <button class="lk perigo" type="button" id="ed-apagar" hidden>Apagar peça</button>
+      </div>
+    </form>
+  </section>
+
+  <dialog id="dlg-mov">
+    <form method="dialog" id="f-mov">
+      <h2 id="mov-titulo">Movimentar estoque</h2>
+      <p id="mov-item" class="mini"></p>
+      <label>O que aconteceu<select id="mov-tipo">
+        <option value="entrada">Entrada (chegou mercadoria)</option>
+        <option value="venda">Venda (fora do site ou na loja)</option>
+        <option value="devolucao">Devolução de cliente</option>
+        <option value="perda">Perda / defeito</option>
+        <option value="ajuste">Ajuste (definir o número certo)</option>
+      </select></label>
+      <label id="mov-qtd-rotulo">Quantidade<input id="mov-qtd" type="number" min="0" max="10000" step="1" inputmode="numeric" required></label>
+      <label>Observação (opcional)<input id="mov-motivo" maxlength="200"></label>
+      <div class="ed-acoes">
+        <button class="btn" value="ok" id="mov-ok">Salvar</button>
+        <button class="lk" value="cancelar" formnovalidate>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="lista-cats"></datalist>
 </main>
 </body>
 </html>
