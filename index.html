@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vitrine | Moda Feminina</title>
+<title>Gardiny | Moda Feminina</title>
 <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)" fetchpriority="high">
-<meta name="description" content="Vitrine, moda feminina: vestidos, conjuntos e looks para festa com pedido rápido pelo WhatsApp, 5% de desconto no Pix e até 6x sem juros.">
+<meta name="description" content="Gardiny, moda feminina: vestidos, conjuntos e looks para festa com pedido rápido pelo WhatsApp, 5% de desconto no Pix e até 6x sem juros.">
 <link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Vitrine"><meta property="og:title" content="Vitrine | Moda Feminina"><meta property="og:description" content="Um estilo para cada dia. Vestidos, conjuntos e moda festa com pedido rápido pelo WhatsApp."><meta property="og:url" content="https://vitrine-moda-steel.vercel.app/"><meta property="og:image" content="https://vitrine-moda-steel.vercel.app/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vitrine-moda-steel.vercel.app/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gardiny"><meta property="og:title" content="Gardiny | Moda Feminina"><meta property="og:description" content="Um estilo para cada dia. Vestidos, conjuntos e moda festa com pedido rápido pelo WhatsApp."><meta property="og:url" content="https://vitrine-moda-steel.vercel.app/"><meta property="og:image" content="https://vitrine-moda-steel.vercel.app/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vitrine-moda-steel.vercel.app/assets/og.jpg">
 <meta name="theme-color" content="#0C0B0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,6 +215,7 @@ section{padding:1.75rem 0}
 }
 
 /* nossa loja: mapa que abre o Google Maps */
+.sem-pecas .so-pecas{display:none}
 .loja{padding:3rem 0;border-top:1px solid var(--ln)}
 .loja-g{display:grid;grid-template-columns:minmax(0,480px) minmax(0,360px);gap:2.5rem;align-items:center;justify-content:center}
 .mapa{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid #2E2619;aspect-ratio:720/400}
@@ -231,7 +232,7 @@ section{padding:1.75rem 0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs></svg>
 <header>
   <div class="hd">
-    <a class="logo" href="#">VITRINE</a>
+    <a class="logo" href="#">GARDINY</a>
     <div class="sr"><input id="q" type="search" placeholder="Buscar produtos" aria-label="Buscar produtos"></div>
     <div class="ic">
       <button class="ib" id="bAcc" aria-label="Minha conta">&#9786;</button>
@@ -248,7 +249,7 @@ section{padding:1.75rem 0}
     <canvas class="cine-canvas" aria-hidden="true"></canvas>
     <div class="cine-vinheta"></div>
     <div class="momento ativo" data-de="0" data-ate="0.3">
-      <div class="painel"><span class="rotulo">Moda feminina</span><h1>Vitrine</h1><p>Um estilo para cada dia.</p></div>
+      <div class="painel"><span class="rotulo">Moda feminina</span><h1>Gardiny</h1><p>Um estilo para cada dia.</p></div>
     </div>
     <div class="momento momento--direita" data-de="0.36" data-ate="0.68">
       <div class="painel"><p class="destaque">Do tecido ao vestido: peças pensadas para cada ocasião.</p></div>
@@ -260,75 +261,58 @@ section{padding:1.75rem 0}
 </section>
 <main class="w">
   <div class="ben" id="ben"></div>
-  <section><div class="sh"><h2>Categorias em destaque</h2></div><div class="cats" id="cats"></div></section>
+  <section class="so-pecas"><div class="sh"><h2>Categorias em destaque</h2></div><div class="cats" id="cats"></div></section>
   <section id="prod"><div class="sh"><h2 id="tD">Peças em destaque</h2><button class="lk" id="clr" hidden>Limpar filtros</button></div><div class="gr" id="g1"></div></section>
-  <section><div class="sh"><h2>Mais vendidos</h2></div><div class="gr" id="g2"></div></section>
-  <section><div class="sh"><h2>Compre por ocasião</h2></div><div class="tabs" id="oc"></div><div class="gr" id="g3"></div></section>
-  <section><div class="sh"><h2>Novidades</h2></div><div class="gr" id="g4"></div></section>
+  <section class="so-pecas"><div class="sh"><h2>Mais vendidos</h2></div><div class="gr" id="g2"></div></section>
+  <section class="so-pecas"><div class="sh"><h2>Compre por ocasião</h2></div><div class="tabs" id="oc"></div><div class="gr" id="g3"></div></section>
+  <section class="so-pecas"><div class="sh"><h2>Novidades</h2></div><div class="gr" id="g4"></div></section>
 </main>
 <div class="nl"><h2>Receba novidades em primeira mão</h2><p>Lançamentos e condições exclusivas por e-mail.</p>
   <div class="f"><input id="em" type="email" placeholder="Seu e-mail" aria-label="E-mail"><button class="btn" id="nlb">Cadastrar</button></div><p id="nlm" class="ms"></p></div>
-<main class="w"><section><div class="sh"><h2>Vitrine no Instagram</h2></div><div class="ig" id="ig"></div></section></main>
+<main class="w so-pecas"><section><div class="sh"><h2>Gardiny no Instagram</h2></div><div class="ig" id="ig"></div></section></main>
 <section class="loja" id="loja" aria-label="Nossa loja"><div class="w">
   <div class="sh"><h2>Visite a nossa loja</h2></div>
   <div class="loja-g">
-    <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=-8.7561299%2C-38.9651044" target="_blank" rel="noopener" aria-label="Abrir a localização da loja no Google Maps"><svg viewBox="0 0 720 400" role="img" aria-label="Mapa ilustrado da localização da loja Vitrine"><rect width="720" height="400" fill="#14110D"/>
+    <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=-8.7561299%2C-38.9651044" target="_blank" rel="noopener" aria-label="Abrir a localização da loja no Google Maps"><svg viewBox="0 0 720 400" role="img" aria-label="Mapa ilustrado da localização da loja Gardiny"><rect width="720" height="400" fill="#14110D"/>
 <g stroke="#2A2318" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-20 70 L740 40"/><path d="M-20 330 L740 300"/><path d="M90 -20 L130 420"/><path d="M560 -20 L600 420"/><path d="M-20 200 Q200 190 360 205"/></g>
 <g stroke="#221C14" stroke-width="5" fill="none"><path d="M240 -20 L265 420"/><path d="M420 -20 L440 420"/><path d="M-20 265 L740 245"/><path d="M-20 135 L740 112"/></g>
 <path d="M-20 168 L740 148" stroke="#C9A24B" stroke-width="14" stroke-linecap="round" opacity=".85"/>
 <path d="M600 420 Q650 300 740 260 L740 420Z" fill="#17222A"/>
 <text x="40" y="150" fill="#E3C675" font-family="Jost,system-ui,sans-serif" font-size="15" letter-spacing="1.5" transform="rotate(-1.5 40 150)">AV. CEL. JERÔNIMO PIRES</text>
 <g transform="translate(360 158)"><circle r="46" fill="#C9A24B" opacity=".14"/><circle r="26" fill="#C9A24B" opacity=".22"/><path d="M0 0 C-14 -18 -22 -28 -22 -40 A22 22 0 0 1 22 -40 C22 -28 14 -18 0 0Z" fill="#E3C675" stroke="#0C0B0A" stroke-width="2"/><circle cy="-40" r="8" fill="#0C0B0A"/></g>
-<g transform="translate(360 112)"><rect x="-58" y="-82" width="116" height="30" rx="15" fill="#0C0B0A" stroke="#C9A24B"/><text y="-61" text-anchor="middle" fill="#F3E9D2" font-family="Cormorant Garamond,Georgia,serif" font-size="18" letter-spacing="3">VITRINE</text></g>
+<g transform="translate(360 112)"><rect x="-58" y="-82" width="116" height="30" rx="15" fill="#0C0B0A" stroke="#C9A24B"/><text y="-61" text-anchor="middle" fill="#F3E9D2" font-family="Cormorant Garamond,Georgia,serif" font-size="18" letter-spacing="3">GARDINY</text></g>
 </svg><span class="mapa-cta">Abrir no Google Maps &#8599;</span></a>
     <div class="loja-info">
-      <h3>Vitrine Moda Feminina</h3>
+      <h3>Gardiny Moda Feminina</h3>
       <p>Av. Cel. Jerônimo Pires, 1224<br>Belém de São Francisco, PE</p>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=-8.7561299%2C-38.9651044" target="_blank" rel="noopener">Como chegar</a>
     </div>
   </div>
 </div></section>
-<footer><div class="w"><span>© 2026 Vitrine. Um estilo para cada dia.</span><span>Compra segura · Pix · Cartão</span></div></footer>
+<footer><div class="w"><span>© 2026 Gardiny. Um estilo para cada dia.</span><span>Compra segura · Pix · Cartão</span></div></footer>
 
 <div class="ov" id="ov"></div>
 <aside class="dw" id="dw" aria-label="Carrinho"><div class="dh"><h2>Carrinho</h2><button class="x" data-cl aria-label="Fechar">&times;</button></div><div class="db" id="cb"></div><div class="df" id="cf"></div></aside>
 <div class="md" id="md" role="dialog" aria-modal="true"></div>
 
 <script>
-const CFG={pix:5,parc:6,msg:["Pedido rápido pelo WhatsApp","5% de desconto no Pix","Até 6x sem juros","Atendimento personalizado"],cupons:{VITRINE10:10}};
+const CFG={pix:5,parc:6,msg:["Pedido rápido pelo WhatsApp","5% de desconto no Pix","Até 6x sem juros","Atendimento personalizado"],cupons:{GARDINY10:10}};
 const CATS=["Novidades","Vestidos","Conjuntos","Moda festa","Shorts","Jeans","Chinelos"];
 const OCS=["Looks para trabalho","Looks para festas","Looks casuais","Looks para noite","Looks especiais"];
 const TM=["P","M","G","GG"],TC=["33/34","35/36","37/38","39/40"],A="assets/produtos/";
 /* id, nome, categoria, ocasião(0 trabalho,1 festas,2 casuais,3 noite,4 especiais), preço, cor, vídeo, fotos, extras */
 const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#16130F","#2E2619"],cores:x.cores||[cor],t:x.t||TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
   vid:v?A+"v"+v+".mp4":"",img:A+"t/"+(f.length?"f"+f[0]:"p"+v)+".webp",fotos:(f.length?f.map(k=>A+"f"+k+".webp"):[A+"p"+v+".webp"])});
-const P=[
-mk(1,"Vestido Curto Drapeado Ombro Só Vinho","Vestidos",3,0,["Vinho","#6E1F33"],"01",[],{b:1,nv:1,tags:["Moda festa"],d:"Vestido curto franzido no corpo, um ombro só e faixa longa que cai pelas costas. Tom vinho que valoriza a pele."}),
-mk(2,"Vestido Longo Ombro Só Terracota","Vestidos",1,0,["Terracota","#A8442A"],"02",[],{b:1,tags:["Moda festa"],d:"Vestido longo de caimento fluido, alça única e decote assimétrico. Elegante sem esforço, do dia à noite."}),
-mk(3,"Vestido Tubinho Preto com Recorte","Vestidos",3,0,["Preto","#141210"],"03",[],{b:1,d:"Tubinho preto canelado com recorte vazado no decote e argola dourada. Ajusta ao corpo e combina com tudo."}),
-mk(4,"Vestido Curto Terracota com Recorte","Vestidos",2,0,["Terracota","#B4482C"],"04",[],{nv:1,d:"Vestido curto ajustado, com recorte frontal e detalhe metálico na barra. Moderno e confortável."}),
-mk(5,"Vestido Curto Off White Estampa Peixe","Vestidos",2,0,["Off white","#EFE8DD"],"08",[],{nv:1,d:"Vestido de alcinha soltinho, decote nas costas e estampa artística de peixe em tons de azul."}),
-mk(6,"Conjunto Regata Monograma e Short Jeans","Conjuntos",2,0,["Off white e jeans","#9FB3C8"],"06",["07","05","09","11","14"],{b:1,nv:1,tags:["Jeans","Shorts"],d:"Regata de tricô off white com monograma e short jeans com bolso bordado em strass. Look completo para o dia a dia."}),
-mk(7,"Conjunto Frente Única e Saia Drapeada Nude","Moda festa",1,0,["Nude","#C9A792"],"10",[],{b:1,nv:1,tags:["Conjuntos"],d:"Cropped frente única com faixa longa e saia curta drapeada. Tom nude acetinado para festas e eventos."}),
-mk(8,"Conjunto Cropped Assimétrico e Short-Saia Rosé","Conjuntos",4,0,["Rosé","#B86A78"],"13",[],{nv:1,tags:["Shorts"],d:"Cropped tomara que caia com barra assimétrica e fivela, mais short-saia de alfaiataria. Estruturado e marcante."}),
-mk(9,"Conjunto Blusa Estampada e Saia Assimétrica","Moda festa",4,0,["Off white e laranja","#E08A3C"],"15",[],{tags:["Conjuntos"],d:"Blusa ampla estampada em degradê laranja e saia off white com barra assimétrica. Fluido e cheio de movimento."}),
-mk(10,"Conjunto Frente Única e Saia Franzida Verde Oliva","Moda festa",3,0,["Verde oliva","#4F5537"],"16",[],{b:1,tags:["Conjuntos"],d:"Top frente única com faixa e saia curta franzida no mesmo tecido. Verde oliva elegante para a noite."}),
-mk(11,"Conjunto Colete Easy e Short de Botões Cáqui","Conjuntos",2,0,["Cáqui","#A08C7A"],"",["18","17","19","20"],{nv:1,tags:["Shorts"],d:"Colete cropped com zíper e barra Easy, mais short de cintura alta com botões aparentes. Tons terrosos combinando."}),
-mk(12,"Conjunto Colete com Argolas e Short-Saia Off White","Conjuntos",0,0,["Off white","#EDE3D0"],"",["25","21","22","26"],{tags:["Shorts"],d:"Colete cropped de lapela com argolas metálicas e short-saia com cinto de fivela. Alfaiataria leve e moderna."}),
-mk(13,"Conjunto T-shirt Born to Roam e Short Marrom","Conjuntos",2,0,["Creme e marrom","#7A5E4E"],"",["27","23","24"],{tags:["Shorts"],d:"T-shirt creme com estampa Easy e short de sarja marrom com barra dobrada. Casual com personalidade."}),
-mk(14,"Conjunto Regata Brilho e Short Jeans","Conjuntos",3,0,["Nude e jeans","#D9A77C"],"",["30","28","29"],{b:1,tags:["Jeans","Shorts"],d:"Regata nude com aplicação de brilhos e short jeans de lavagem clara. Perfeito para sair à noite."}),
-/* chinelos: cores [nome, cor, foto que abre ao escolher a cor] */
-mk(15,"Chinelo Easy Lança Perfume Tira de Strass","Chinelos",2,0,0,"",["31","32","33","34"],{nv:1,t:TC,cores:[["Branco","#EDEAE4",0],["Preto","#141210",1],["Caramelo","#B07A48",2]],d:"Chinelo Lança Perfume Easy com tira toda bordada em strass e ponteira metálica. Palmilha macia com relevo de monograma. Brilho na medida certa para o dia a dia."}),
-mk(16,"Rasteira Trançada Lança Perfume","Chinelos",2,0,0,"",["35","36","37","38"],{nv:1,t:TC,cores:[["Dourado","#C9A24B",0],["Prata","#BFC0C2",1],["Preto","#141210",3]],d:"Rasteira de dedo com tiras finas trançadas e nó com o monograma LP em metal. Palmilha com costura aparente, leve e elegante."}),
-mk(17,"Chinelo Lança Perfume Logo LP","Chinelos",2,0,0,"",["39","40","41"],{nv:1,t:TC,cores:[["Vinho","#7A1E2C",0],["Preto","#141210",1],["Nude","#E3C9A6",1],["Azul","#8FA9C9",2]],d:"Chinelo com tira lisa e logo LP em destaque. Solado com relevo de monograma, confortável para usar o dia inteiro."}),
-mk(18,"Chinelo Easy Plataforma Tiras Finas","Chinelos",2,0,0,"",["42"],{nv:1,t:TC,cores:[["Rosa","#D9A3A0",0],["Terracota","#9A4E3E",0]],d:"Chinelo Lança Perfume Easy com plataforma baixa, tiras finas e detalhe dourado. Lateral com a assinatura da marca."})];
-const PR={15:179.9,16:149.9,17:119.9,18:139.9,1:229.9,2:279.9,3:199.9,4:189.9,5:219.9,6:249.9,7:269.9,8:259.9,9:289.9,10:269.9,11:229.9,12:239.9,13:179.9,14:219.9};
+/* peças novas entram aqui: mk(id,"Nome","Categoria",ocasião,0,["Cor","#hex"],"vídeo",["fotos"],{d:"descrição"}) */
+const P=[];
+const PR={};
 P.forEach(p=>p.p=PR[p.id]);
 const find=id=>P.find(p=>p.id==id);
 const S={cat:null,oc:null,q:"",fav:false};
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let F=ld("ef",[]),C=ld("ec",[]),CUP=null,CEP="";
+let F=ld("ef",[]).filter(id=>find(id)),C=ld("ec",[]).filter(i=>find(i.id)),CUP=null,CEP="";
+if(!P.length)document.documentElement.classList.add("sem-pecas");
 const $=s=>document.querySelector(s),fm=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const bg=g=>`background:linear-gradient(160deg,${g[0]},${g[1]})`;
 $("#topb").textContent=CFG.msg[0]+" · "+CFG.msg[1];
@@ -345,7 +329,7 @@ $("#nav").innerHTML=`<button class="mn" id="bm">&#9776; Categorias</button>`+CAT
 $("#mg").innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join("");
 $("#bm").onclick=()=>$("#mega").classList.toggle("o");
 /* blocos */
-$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#16130F">${pa(find(id))}<span>${c}</span></button>`).join("");
+$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].filter(([c,id])=>find(id)).map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#16130F">${pa(find(id))}<span>${c}</span></button>`).join("");
 $("#oc").innerHTML=OCS.map((o,i)=>`<button data-o2="${i}" class="${i?"":"on"}">${o}</button>`).join("");
 $("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("");
 /* cards */
@@ -353,8 +337,8 @@ const card=p=>{const d=p.old?Math.round((1-p.p/p.old)*100):0;return `<article cl
 let OC=0;
 function draw(){
   let l=P.filter(p=>(!S.cat||p.c==S.cat||p.tags.includes(S.cat)||(S.cat=="Novidades"&&p.nov)||(S.cat=="Outlet"&&p.old))&&(!S.fav||F.includes(p.id))&&(!S.q||p.n.toLowerCase().includes(S.q)));
-  $("#g1").innerHTML=l.length?l.map(card).join(""):`<p class="ms">Nenhum produto encontrado.</p>`;
-  $("#tD").textContent=S.fav?"Meus favoritos":S.cat||(S.q?"Resultados da busca":"Peças em destaque");
+  $("#g1").innerHTML=l.length?l.map(card).join(""):`<p class="ms">${P.length?"Nenhum produto encontrado.":"Coleção nova chegando em breve. Fale com a gente pelo WhatsApp para saber das novidades."}</p>`;
+  $("#tD").textContent=S.fav?"Meus favoritos":S.cat||(S.q?"Resultados da busca":P.length?"Peças em destaque":"Nova coleção");
   $("#clr").hidden=!(S.cat||S.q||S.fav);
   $("#g2").innerHTML=P.filter(p=>p.best).slice(0,4).map(card).join("");
   $("#g3").innerHTML=P.filter(p=>p.o==OC).map(card).join("")||`<p class="ms">Em breve.</p>`;
@@ -367,7 +351,7 @@ function cart(){
   $("#nC").textContent=C.reduce((s,i)=>s+i.q,0);sv("ec",C);
   $("#cb").innerHTML=C.length?C.map((i,k)=>{const p=find(i.id);return `<div class="ci"><div class="ph" style="${bg(p.g)}">${pa(p)}</div><div><h4>${p.n}</h4><small>${i.cor} · ${i.tam}</small><div class="rw"><span class="q"><button data-m="${k}" aria-label="Menos">&minus;</button><span>${i.q}</span><button data-a="${k}" aria-label="Mais">+</button></span><b>${fm(p.p*i.q)}</b></div><button class="lk" data-r="${k}">Remover</button></div></div>`}).join(""):`<p class="ms">Seu carrinho está vazio.</p>`;
   const s=sub(),d=CUP?s*CUP/100:0,t=s-d;
-  $("#cf").innerHTML=C.length?`<div class="cp"><input id="cu" placeholder="Cupom (ex.: VITRINE10)" aria-label="Cupom"><button class="btn ol" id="ca">Aplicar</button></div><div class="rw"><span>Subtotal</span><span>${fm(s)}</span></div>${CUP?`<div class="rw"><span>Cupom (${CUP}%)</span><span>-${fm(d)}</span></div>`:""}<div class="rw t"><span>Total</span><span>${fm(t)}</span></div><small class="ms">${fm(t*(1-CFG.pix/100))} no Pix (${CFG.pix}% off)</small><button class="btn" id="fin">Enviar pedido pelo WhatsApp</button><button class="btn ol" data-cl>Continuar comprando</button><small class="ms" id="cm"></small>`:"";
+  $("#cf").innerHTML=C.length?`<div class="cp"><input id="cu" placeholder="Cupom (ex.: GARDINY10)" aria-label="Cupom"><button class="btn ol" id="ca">Aplicar</button></div><div class="rw"><span>Subtotal</span><span>${fm(s)}</span></div>${CUP?`<div class="rw"><span>Cupom (${CUP}%)</span><span>-${fm(d)}</span></div>`:""}<div class="rw t"><span>Total</span><span>${fm(t)}</span></div><small class="ms">${fm(t*(1-CFG.pix/100))} no Pix (${CFG.pix}% off)</small><button class="btn" id="fin">Enviar pedido pelo WhatsApp</button><button class="btn ol" data-cl>Continuar comprando</button><small class="ms" id="cm"></small>`:"";
 }
 /* camadas */
 const ov=$("#ov"),dw=$("#dw"),md=$("#md");
