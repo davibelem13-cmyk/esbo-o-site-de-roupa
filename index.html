@@ -118,27 +118,27 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid
 .ms{color:var(--mu);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* tema preto e dourado */
-html:root:root{--bg:#0C0B0A;--sf:#16130F;--ink:#F3E9D2;--mu:#B8A98E;--ln:#2E2619;--nu:#C9A24B;--on:#0C0B0A;color-scheme:dark}
-.logo{color:#E3C675;letter-spacing:.28em}
-.top{background:linear-gradient(90deg,#B8893A,#E3C675,#B8893A);color:#0C0B0A;font-weight:500;letter-spacing:.04em}
-.btn{background:linear-gradient(135deg,#E3C675,#B8893A);color:#0C0B0A;border-color:#B8893A}
-.btn.ol{background:none;color:#E3C675;border-color:#B8893A}
-.btn.ol:hover{background:#B8893A;color:#0C0B0A}
-.tag,.ib i{background:#C9A24B;color:#0C0B0A}
-.tabs .on{background:#C9A24B;color:#0C0B0A;border-color:#C9A24B}
-.dots button{border-color:#C9A24B}.dots .on{background:#C9A24B}
-.nl{background:#16130F;color:#F3E9D2;border-block:1px solid #2E2619}
-.nl .btn{background:linear-gradient(135deg,#E3C675,#B8893A);color:#0C0B0A}
+/* tema preto e prata */
+html:root:root{--bg:#0C0B0A;--sf:#151517;--ink:#ECEDEF;--mu:#A9ADB3;--ln:#2A2B2E;--nu:#B8BCC2;--on:#0C0B0A;color-scheme:dark}
+.logo{color:#E6E8EB;letter-spacing:.28em}
+.top{background:linear-gradient(90deg,#8E939A,#E6E8EB,#8E939A);color:#0C0B0A;font-weight:500;letter-spacing:.04em}
+.btn{background:linear-gradient(135deg,#E6E8EB,#8E939A);color:#0C0B0A;border-color:#8E939A}
+.btn.ol{background:none;color:#E6E8EB;border-color:#8E939A}
+.btn.ol:hover{background:#8E939A;color:#0C0B0A}
+.tag,.ib i{background:#B8BCC2;color:#0C0B0A}
+.tabs .on{background:#B8BCC2;color:#0C0B0A;border-color:#B8BCC2}
+.dots button{border-color:#B8BCC2}.dots .on{background:#B8BCC2}
+.nl{background:#151517;color:#ECEDEF;border-block:1px solid #2A2B2E}
+.nl .btn{background:linear-gradient(135deg,#E6E8EB,#8E939A);color:#0C0B0A}
 .hero{background:#0C0B0A}
 .sl{background:none!important;position:relative;z-index:1}
 .dots{z-index:2}
-.sl h1{color:#E3C675}
-.mp{background-color:#16130F}
+.sl h1{color:#E6E8EB}
+.mp{background-color:#151517}
 /* banner so com imagem */
 .hero{min-height:0;height:clamp(15rem,34vw,36rem);background:#0C0B0A;display:block}
 .ban{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:50% 50%;animation:entrada 1.4s ease-out both,zoom 18s ease-in-out 1.4s infinite alternate}
-.hero::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(227,198,117,.22),transparent);transform:skewX(-15deg);animation:brilho 7s ease-in-out 1.5s infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(220,224,230,.22),transparent);transform:skewX(-15deg);animation:brilho 7s ease-in-out 1.5s infinite;pointer-events:none}
 @keyframes entrada{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes brilho{0%{left:-60%}55%,100%{left:130%}}
@@ -155,10 +155,10 @@ html:root:root{--bg:#0C0B0A;--sf:#16130F;--ink:#F3E9D2;--mu:#B8A98E;--ln:#2E2619
 .momento--centro{left:50%;right:auto;bottom:7vh;transform:translate(-50%,24px);text-align:center;width:max-content;max-width:calc(100% - 32px)}
 .momento--centro.ativo{transform:translate(-50%,0)}
 .painel{background:none;border:0;padding:0;text-shadow:0 2px 18px rgb(0 0 0/.85),0 0 4px rgb(0 0 0/.6)}
-.painel h1{font-size:clamp(2.4rem,6vw,4.6rem);color:#E3C675;margin-bottom:.4rem}
+.painel h1{font-size:clamp(2.4rem,6vw,4.6rem);color:#E6E8EB;margin-bottom:.4rem}
 .painel p{margin:0;color:var(--ink);opacity:.85;font-size:clamp(1rem,1.3vw,1.2rem)}
 .painel .destaque{font:600 clamp(1.6rem,3vw,2.6rem)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);opacity:1}
-.rotulo{display:block;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:#C9A24B;margin-bottom:.8rem}
+.rotulo{display:block;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:#B8BCC2;margin-bottom:.8rem}
 .cine-dica{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);opacity:.6;transition:opacity .5s}
 .cine-dica span{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:dica 2s ease infinite}
 @keyframes dica{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -192,10 +192,10 @@ section{padding:1.75rem 0}
 /* vídeo nos cards: passa o mouse (ou aparece na tela, no celular) e o vídeo roda */
 .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;z-index:1;pointer-events:none}
 .ph.tocando .pv{opacity:1}
-.pl{position:absolute;bottom:.5rem;right:.5rem;z-index:2;width:1.9rem;height:1.9rem;border-radius:50%;background:rgb(12 11 10/.6);color:#E3C675;display:grid;place-items:center;font-size:.7rem;pointer-events:none;transition:opacity .3s}
+.pl{position:absolute;bottom:.5rem;right:.5rem;z-index:2;width:1.9rem;height:1.9rem;border-radius:50%;background:rgb(12 11 10/.6);color:#E6E8EB;display:grid;place-items:center;font-size:.7rem;pointer-events:none;transition:opacity .3s}
 .ph.tocando .pl{opacity:0}
 .ph img{transition:transform .6s}.card .ph:hover img{transform:scale(1.03)}
-.ct>span{position:relative;z-index:2;text-shadow:0 1px 8px rgb(0 0 0/.7);color:#F3E9D2}
+.ct>span{position:relative;z-index:2;text-shadow:0 1px 8px rgb(0 0 0/.7);color:#ECEDEF}
 .ct{background-size:cover}
 
 /* cabeçalho mais baixo */
@@ -218,11 +218,11 @@ section{padding:1.75rem 0}
 .sem-pecas .so-pecas{display:none}
 .loja{padding:3rem 0;border-top:1px solid var(--ln)}
 .loja-g{display:grid;grid-template-columns:minmax(0,480px) minmax(0,360px);gap:2.5rem;align-items:center;justify-content:center}
-.mapa{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid #2E2619;aspect-ratio:720/400}
+.mapa{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid #2A2B2E;aspect-ratio:720/400}
 .mapa svg{display:block;width:100%;height:100%;transition:transform .6s}
 .mapa:hover svg{transform:scale(1.03)}
-.mapa-cta{position:absolute;right:.8rem;bottom:.8rem;background:rgb(12 11 10/.8);color:#E3C675;border:1px solid #C9A24B;border-radius:99px;padding:.35rem .9rem;font-size:.8rem}
-.loja-info h3{font-size:1.6rem;color:#E3C675;margin-bottom:.5rem}
+.mapa-cta{position:absolute;right:.8rem;bottom:.8rem;background:rgb(12 11 10/.8);color:#E6E8EB;border:1px solid #B8BCC2;border-radius:99px;padding:.35rem .9rem;font-size:.8rem}
+.loja-info h3{font-size:1.6rem;color:#E6E8EB;margin-bottom:.5rem}
 .loja-info p{margin:0 0 1.2rem;color:var(--ink);opacity:.85;line-height:1.6}
 @media (max-width:640px){.loja{padding:2rem 0}.loja-g{grid-template-columns:1fr;gap:1rem}.mapa{width:85%;margin:0 auto}.loja-info{text-align:center}.loja-info h3{font-size:1.35rem}}
 </style>
@@ -273,14 +273,14 @@ section{padding:1.75rem 0}
 <section class="loja" id="loja" aria-label="Nossa loja"><div class="w">
   <div class="sh"><h2>Visite a nossa loja</h2></div>
   <div class="loja-g">
-    <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=-8.7561299%2C-38.9651044" target="_blank" rel="noopener" aria-label="Abrir a localização da loja no Google Maps"><svg viewBox="0 0 720 400" role="img" aria-label="Mapa ilustrado da localização da loja Gardiny"><rect width="720" height="400" fill="#14110D"/>
-<g stroke="#2A2318" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-20 70 L740 40"/><path d="M-20 330 L740 300"/><path d="M90 -20 L130 420"/><path d="M560 -20 L600 420"/><path d="M-20 200 Q200 190 360 205"/></g>
-<g stroke="#221C14" stroke-width="5" fill="none"><path d="M240 -20 L265 420"/><path d="M420 -20 L440 420"/><path d="M-20 265 L740 245"/><path d="M-20 135 L740 112"/></g>
-<path d="M-20 168 L740 148" stroke="#C9A24B" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+    <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=-8.7561299%2C-38.9651044" target="_blank" rel="noopener" aria-label="Abrir a localização da loja no Google Maps"><svg viewBox="0 0 720 400" role="img" aria-label="Mapa ilustrado da localização da loja Gardiny"><rect width="720" height="400" fill="#131315"/>
+<g stroke="#28292C" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-20 70 L740 40"/><path d="M-20 330 L740 300"/><path d="M90 -20 L130 420"/><path d="M560 -20 L600 420"/><path d="M-20 200 Q200 190 360 205"/></g>
+<g stroke="#1F2022" stroke-width="5" fill="none"><path d="M240 -20 L265 420"/><path d="M420 -20 L440 420"/><path d="M-20 265 L740 245"/><path d="M-20 135 L740 112"/></g>
+<path d="M-20 168 L740 148" stroke="#B8BCC2" stroke-width="14" stroke-linecap="round" opacity=".85"/>
 <path d="M600 420 Q650 300 740 260 L740 420Z" fill="#17222A"/>
-<text x="40" y="150" fill="#E3C675" font-family="Jost,system-ui,sans-serif" font-size="15" letter-spacing="1.5" transform="rotate(-1.5 40 150)">AV. CEL. JERÔNIMO PIRES</text>
-<g transform="translate(360 158)"><circle r="46" fill="#C9A24B" opacity=".14"/><circle r="26" fill="#C9A24B" opacity=".22"/><path d="M0 0 C-14 -18 -22 -28 -22 -40 A22 22 0 0 1 22 -40 C22 -28 14 -18 0 0Z" fill="#E3C675" stroke="#0C0B0A" stroke-width="2"/><circle cy="-40" r="8" fill="#0C0B0A"/></g>
-<g transform="translate(360 112)"><rect x="-58" y="-82" width="116" height="30" rx="15" fill="#0C0B0A" stroke="#C9A24B"/><text y="-61" text-anchor="middle" fill="#F3E9D2" font-family="Cormorant Garamond,Georgia,serif" font-size="18" letter-spacing="3">GARDINY</text></g>
+<text x="40" y="150" fill="#E6E8EB" font-family="Jost,system-ui,sans-serif" font-size="15" letter-spacing="1.5" transform="rotate(-1.5 40 150)">AV. CEL. JERÔNIMO PIRES</text>
+<g transform="translate(360 158)"><circle r="46" fill="#B8BCC2" opacity=".14"/><circle r="26" fill="#B8BCC2" opacity=".22"/><path d="M0 0 C-14 -18 -22 -28 -22 -40 A22 22 0 0 1 22 -40 C22 -28 14 -18 0 0Z" fill="#E6E8EB" stroke="#0C0B0A" stroke-width="2"/><circle cy="-40" r="8" fill="#0C0B0A"/></g>
+<g transform="translate(360 112)"><rect x="-58" y="-82" width="116" height="30" rx="15" fill="#0C0B0A" stroke="#B8BCC2"/><text y="-61" text-anchor="middle" fill="#ECEDEF" font-family="Cormorant Garamond,Georgia,serif" font-size="18" letter-spacing="3">GARDINY</text></g>
 </svg><span class="mapa-cta">Abrir no Google Maps &#8599;</span></a>
     <div class="loja-info">
       <h3>Gardiny Moda Feminina</h3>
@@ -301,7 +301,7 @@ const CATS=["Novidades","Vestidos","Conjuntos","Moda festa","Shorts","Jeans","Ch
 const OCS=["Looks para trabalho","Looks para festas","Looks casuais","Looks para noite","Looks especiais"];
 const TM=["P","M","G","GG"],TC=["33/34","35/36","37/38","39/40"],A="assets/produtos/";
 /* id, nome, categoria, ocasião(0 trabalho,1 festas,2 casuais,3 noite,4 especiais), preço, cor, vídeo, fotos, extras */
-const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#16130F","#2E2619"],cores:x.cores||[cor],t:x.t||TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
+const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#151517","#2A2B2E"],cores:x.cores||[cor],t:x.t||TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
   vid:v?A+"v"+v+".mp4":"",img:A+"t/"+(f.length?"f"+f[0]:"p"+v)+".webp",fotos:(f.length?f.map(k=>A+"f"+k+".webp"):[A+"p"+v+".webp"])});
 /* peças novas entram aqui: mk(id,"Nome","Categoria",ocasião,0,["Cor","#hex"],"vídeo",["fotos"],{d:"descrição"}) */
 const P=[];
@@ -329,7 +329,7 @@ $("#nav").innerHTML=`<button class="mn" id="bm">&#9776; Categorias</button>`+CAT
 $("#mg").innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join("");
 $("#bm").onclick=()=>$("#mega").classList.toggle("o");
 /* blocos */
-$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].filter(([c,id])=>find(id)).map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#16130F">${pa(find(id))}<span>${c}</span></button>`).join("");
+$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].filter(([c,id])=>find(id)).map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#151517">${pa(find(id))}<span>${c}</span></button>`).join("");
 $("#oc").innerHTML=OCS.map((o,i)=>`<button data-o2="${i}" class="${i?"":"on"}">${o}</button>`).join("");
 $("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("");
 /* cards */
@@ -359,7 +359,7 @@ function closeAll(){dw.classList.remove("o");md.classList.remove("o");ov.classLi
 function openCart(){closeAll();cart();dw.classList.add("o");ov.classList.add("o")}
 function openP(id){const p=find(id);const CL=p.cores;let cor=0,tam=null,q=1,im=0;const G=[...(p.vid?[{v:p.vid}]:[]),...p.fotos.filter(f=>!p.vid||f.includes("/f")).map(f=>({f}))];
   const rel=P.filter(r=>r.id!=id&&(r.c==p.c||r.o==p.o)).slice(0,3);
-  const R=()=>{md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#16130F">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#16130F" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros · ${fm(p.p*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> ${p.t==TM?`<button class="lk" id="gm">Guia de medidas</button>`:""}<div class="opt">${p.t.map(t=>`<button data-t="${t}" class="${t==tam?"on":""}">${t}</button>`).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${p.est?`Em estoque (${p.est} un.)`:"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div><h3 style="margin:2rem 0 1rem">Combina com</h3><div class="gr">${rel.map(card).join("")}</div>`;
+  const R=()=>{md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#151517">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#151517" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros · ${fm(p.p*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> ${p.t==TM?`<button class="lk" id="gm">Guia de medidas</button>`:""}<div class="opt">${p.t.map(t=>`<button data-t="${t}" class="${t==tam?"on":""}">${t}</button>`).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${p.est?`Em estoque (${p.est} un.)`:"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div><h3 style="margin:2rem 0 1rem">Combina com</h3><div class="gr">${rel.map(card).join("")}</div>`;
     if(!G[im].v)$("#mp").onclick=()=>$("#mp").classList.toggle("z");if($("#gm"))$("#gm").onclick=()=>{$("#gmt").hidden=!$("#gmt").hidden};
     const add=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return false}const k=C.find(i=>i.id==id&&i.cor==CL[cor][0]&&i.tam==tam);k?k.q+=q:C.push({id,cor:CL[cor][0],tam,q});cart();return true};
     $("#ad").onclick=()=>{if(add()){$("#pm").textContent="Adicionado ao carrinho.";}};$("#bn").onclick=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return}wa([{id,cor:CL[cor][0],tam,q}])};
