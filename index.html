@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)" fetchpriority="high">
 <meta name="description" content="Gardiny, moda feminina: vestidos, conjuntos e looks para festa com pedido rápido pelo WhatsApp, 5% de desconto no Pix e até 6x sem juros.">
 <link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Gardiny"><meta property="og:title" content="Gardiny | Moda Feminina"><meta property="og:description" content="Um estilo para cada dia. Vestidos, conjuntos e moda festa com pedido rápido pelo WhatsApp."><meta property="og:url" content="https://vitrine-moda-steel.vercel.app/"><meta property="og:image" content="https://vitrine-moda-steel.vercel.app/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vitrine-moda-steel.vercel.app/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gardiny"><meta property="og:title" content="Gardiny | Moda Feminina"><meta property="og:description" content="Um estilo para cada dia. Vestidos, conjuntos e moda festa com pedido rápido pelo WhatsApp."><meta property="og:url" content="https://gardiny.vercel.app/"><meta property="og:image" content="https://gardiny.vercel.app/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gardiny.vercel.app/assets/og.jpg">
 <meta name="theme-color" content="#0C0B0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -371,7 +371,7 @@ function checkout(){closeAll();const s=sub(),d=CUP?s*CUP/100:0,fr=s-d>=CFG.frete
   md.classList.add("o");ov.classList.add("o");
   $("#ok").onclick=()=>{if(!$("#k1").value||!$("#k2").value||!$("#k4").value){$("#km").textContent="Preencha nome, e-mail e endereço.";return}md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><h2>Pedido recebido</h2><p>Obrigada, ${$("#k1").value.replace(/[<>&"']/g,"")}! Este é um pedido de demonstração e nenhum pagamento foi feito.</p><button class="btn" data-cl>Voltar à loja</button>`;C=[];CUP=null;cart()}}
 const WA="5587991704414";
-function wa(items){const l=items.map(i=>{const p=find(i.id);return `• ${i.q}x ${p.n}\n   Foto: https://vitrine-moda-steel.vercel.app/foto/${p.id}\n   Cor: ${i.cor} | Tamanho: ${i.tam}\n   Valor: ${fm(p.p*i.q)}`});const s=items.reduce((a,i)=>a+find(i.id).p*i.q,0),d=items===C&&CUP?s*CUP/100:0;
+function wa(items){const l=items.map(i=>{const p=find(i.id);return `• ${i.q}x ${p.n}\n   Foto: https://gardiny.vercel.app/foto/${p.id}\n   Cor: ${i.cor} | Tamanho: ${i.tam}\n   Valor: ${fm(p.p*i.q)}`});const s=items.reduce((a,i)=>a+find(i.id).p*i.q,0),d=items===C&&CUP?s*CUP/100:0;
   const m=`Olá! Quero fazer um pedido:\n\n${l.join("\n")}\n\n`+(d?`Cupom ${CUP}%: -${fm(d)}\n`:"")+`Total: ${fm(s-d)}`;
   const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 /* eventos */
