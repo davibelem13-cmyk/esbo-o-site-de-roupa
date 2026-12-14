@@ -121,7 +121,10 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid
 /* tema preto e prata */
 html:root:root{--bg:#0C0B0A;--sf:#151517;--ink:#ECEDEF;--mu:#A9ADB3;--ln:#2A2B2E;--nu:#B8BCC2;--on:#0C0B0A;color-scheme:dark}
 .logo{color:#E6E8EB;letter-spacing:.28em}
-.top{background:linear-gradient(90deg,#8E939A,#E6E8EB,#8E939A);color:#0C0B0A;font-weight:500;letter-spacing:.04em}
+.top{background:#0C0B0A;color:#8E939A;font-weight:400;letter-spacing:.08em;border-bottom:1px solid #1F2022}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn.discreto{background:rgb(12 11 10/.35);color:#C9CCD1;border:1px solid rgb(184 188 194/.45);font-size:.72rem;letter-spacing:.22em;padding:.6rem 1.4rem;box-shadow:none}
+.btn.discreto:hover{background:rgb(184 188 194/.12);color:#E6E8EB}
 .btn{background:linear-gradient(135deg,#E6E8EB,#8E939A);color:#0C0B0A;border-color:#8E939A}
 .btn.ol{background:none;color:#E6E8EB;border-color:#8E939A}
 .btn.ol:hover{background:#8E939A;color:#0C0B0A}
@@ -248,14 +251,9 @@ section{padding:1.75rem 0}
   <div class="cine-palco">
     <canvas class="cine-canvas" aria-hidden="true"></canvas>
     <div class="cine-vinheta"></div>
-    <div class="momento ativo" data-de="0" data-ate="0.3">
-      <div class="painel"><span class="rotulo">Moda feminina</span><h1>Gardiny</h1><p>Um estilo para cada dia.</p></div>
-    </div>
-    <div class="momento momento--direita" data-de="0.36" data-ate="0.68">
-      <div class="painel"><p class="destaque">Do tecido ao vestido: peças pensadas para cada ocasião.</p></div>
-    </div>
+    <h1 class="vh">Gardiny Moda Feminina</h1>
     <div class="momento momento--centro" data-de="0.84" data-ate="1">
-      <a class="btn" href="#prod">Ver a coleção</a>
+      <a class="btn ol discreto" href="#prod">Ver a coleção</a>
     </div>
   </div>
 </section>
