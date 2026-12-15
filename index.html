@@ -295,15 +295,32 @@ section{padding:1.75rem 0}
 
 <script>
 const CFG={pix:5,parc:6,msg:["Pedido rápido pelo WhatsApp","5% de desconto no Pix","Até 6x sem juros","Atendimento personalizado"],cupons:{GARDINY10:10}};
-const CATS=["Novidades","Vestidos","Conjuntos","Moda festa","Shorts","Jeans","Chinelos"];
+const CATS=["Novidades","Vestidos","Conjuntos","Moda festa"];
 const OCS=["Looks para trabalho","Looks para festas","Looks casuais","Looks para noite","Looks especiais"];
 const TM=["P","M","G","GG"],TC=["33/34","35/36","37/38","39/40"],A="assets/produtos/";
 /* id, nome, categoria, ocasião(0 trabalho,1 festas,2 casuais,3 noite,4 especiais), preço, cor, vídeo, fotos, extras */
 const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#151517","#2A2B2E"],cores:x.cores||[cor],t:x.t||TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
   vid:v?A+"v"+v+".mp4":"",img:A+"t/"+(f.length?"f"+f[0]:"p"+v)+".webp",fotos:(f.length?f.map(k=>A+"f"+k+".webp"):[A+"p"+v+".webp"])});
 /* peças novas entram aqui: mk(id,"Nome","Categoria",ocasião,0,["Cor","#hex"],"vídeo",["fotos"],{d:"descrição"}) */
-const P=[];
-const PR={};
+const P=[
+mk(1,"Conjunto Colete e Calça Pantalona Azul Serenity","Conjuntos",3,0,["Azul claro","#A9C3DA"],"",["01"],{nv:1,b:1,d:"Colete frente única com botões e calça pantalona de cintura alta no mesmo tom. Elegante para jantar e noite."}),
+mk(2,"Vestido Curto Frente Única Chocolate","Vestidos",3,0,["Chocolate","#4A2E22"],"",["02"],{nv:1,d:"Vestido curto reto com alças finas cavadas. Tom chocolate, simples e marcante."}),
+mk(3,"Vestido Midi Tomara que Caia Rosé","Vestidos",1,0,["Rosé","#EBB8C3"],"",["03"],{nv:1,b:1,tags:["Moda festa"],d:"Vestido midi tomara que caia com saia evasê e pregas. Delicado para festas e eventos de dia."}),
+mk(4,"Vestido Midi Lilás com Peplum","Vestidos",0,0,["Lilás","#B9A3D6"],"",["04"],{nv:1,d:"Vestido midi justo de alças, com peplum na cintura e detalhe dourado. Sofisticado para trabalho e eventos."}),
+mk(5,"Vestido Longo Chevron Colorido","Vestidos",2,0,["Colorido","#5FB8A6"],"",["05"],{nv:1,b:1,d:"Vestido longo frente única com estampa chevron em verde, rosa e chocolate. Leve e alegre para o verão."}),
+mk(6,"Conjunto Blusa e Calça Jogger Laranja","Conjuntos",2,0,["Laranja","#F25A23"],"",["06"],{nv:1,d:"Blusa regata e calça jogger soltinha com punho no tornozelo. Cor viva e conforto para o dia todo."}),
+mk(7,"Conjunto Tricô Cropped e Saia Longa Azul Royal","Conjuntos",2,0,["Azul royal","#2F6DB5"],"",["07"],{nv:1,b:1,d:"Cropped de tricô manga longa com decote em V e saia longa no mesmo ponto. Perfeito para a praia."}),
+mk(8,"Vestido Longo Canelado Marrom","Vestidos",2,0,["Marrom","#4E3428"],"",["08"],{nv:1,d:"Vestido longo canelado regata, ajustado ao corpo. Básico que combina com tudo."}),
+mk(9,"Vestido Midi Amarelo Manteiga com Fenda","Vestidos",2,0,["Amarelo claro","#F1E9B5"],"",["09"],{nv:1,d:"Vestido midi de alças com laço nos ombros e fenda frontal. Tom manteiga fresco para dias de sol."}),
+mk(10,"Conjunto Blusa Gola Laço e Short Azul","Conjuntos",2,0,["Azul","#9DBCDD"],"",["10"],{nv:1,d:"Blusa regata com gola de laço e short de cintura alta com faixa. Leve e arrumado."}),
+mk(11,"Conjunto Blusa e Calça Jogger Vinho","Conjuntos",3,0,["Vinho","#6B1F2C"],"",["11"],{nv:1,b:1,d:"Blusa com gola alta amarrada e calça jogger fluida em tom vinho. Confortável e chique para a noite."}),
+mk(12,"Vestido Midi Branco Frente Única com Laço","Vestidos",4,0,["Branco","#F4F2EC"],"",["12"],{nv:1,b:1,tags:["Moda festa"],d:"Vestido midi branco com decote em V, laço no busto e recortes no corpo. Ideal para ocasiões especiais."}),
+mk(13,"Conjunto Blusa Transpassada Brilho e Pantalona Bege","Conjuntos",0,0,["Bege","#C9B49A"],"",["13"],{nv:1,d:"Blusa transpassada com leve brilho e calça pantalona de alfaiataria bege. Elegância para trabalho e eventos."}),
+mk(14,"Conjunto Top Franzido e Short Azul Bebê","Conjuntos",2,0,["Azul bebê","#C4DAF0"],"",["14"],{nv:1,d:"Top franzido com alças de amarrar e short de cintura alta no mesmo tecido. Fresco e romântico."}),
+mk(15,"Conjunto Blusa Gola Drapeada e Calça Alfaiataria Nude","Conjuntos",0,0,["Nude","#D9B994"],"",["15"],{nv:1,d:"Blusa regata com gola drapeada e calça de alfaiataria reta. Look de trabalho leve e moderno."}),
+mk(16,"Vestido Curto Off White Um Ombro com Broche","Vestidos",4,0,["Off white","#EFE9DC"],"",["16"],{nv:1,b:1,tags:["Moda festa"],d:"Vestido curto de linho off white, um ombro só com broche dourado em concha. Chique para eventos de dia."})
+];
+const PR={1:259.9,2:169.9,3:229.9,4:249.9,5:239.9,6:219.9,7:289.9,8:189.9,9:209.9,10:199.9,11:229.9,12:269.9,13:269.9,14:189.9,15:249.9,16:219.9};
 P.forEach(p=>p.p=PR[p.id]);
 const find=id=>P.find(p=>p.id==id);
 const S={cat:null,oc:null,q:"",fav:false};
@@ -327,7 +344,7 @@ $("#nav").innerHTML=`<button class="mn" id="bm">&#9776; Categorias</button>`+CAT
 $("#mg").innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join("");
 $("#bm").onclick=()=>$("#mega").classList.toggle("o");
 /* blocos */
-$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",6],["Moda festa",7],["Shorts",11],["Jeans",14],["Novidades",5],["Chinelos",15]].filter(([c,id])=>find(id)).map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#151517">${pa(find(id))}<span>${c}</span></button>`).join("");
+$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",7],["Moda festa",12],["Novidades",1]].filter(([c,id])=>find(id)).map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#151517">${pa(find(id))}<span>${c}</span></button>`).join("");
 $("#oc").innerHTML=OCS.map((o,i)=>`<button data-o2="${i}" class="${i?"":"on"}">${o}</button>`).join("");
 $("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("");
 /* cards */
