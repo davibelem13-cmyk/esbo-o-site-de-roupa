@@ -118,6 +118,33 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid
 .ms{color:var(--mu);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* troca de loja */
+.lj{display:flex;border:1px solid #2A2B2E;border-radius:2rem;padding:2px;gap:2px;flex:none}
+.lj a{padding:.35rem .9rem;border-radius:2rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#A9ADB3;text-decoration:none}
+.lj a.on{background:linear-gradient(135deg,#E6E8EB,#8E939A);color:#0C0B0A}
+.joias .lj a.on{background:linear-gradient(135deg,#F1DFA4,#B8893A)}
+.jban{display:none}
+.joias .cine{display:none}
+.joias .jban{display:block;text-align:center;padding:3.5rem 1rem 2.5rem;background:radial-gradient(ellipse at 50% 0,rgb(201 162 75/.18),transparent 70%)}
+.jban img{width:min(300px,62vw);height:auto;display:block;margin:0 auto 1rem}
+.jban p{color:#D9C38A;margin:0;letter-spacing:.06em}
+/* loja de joias: tema dourado */
+html.joias:root:root{--ink:#F3E9D2;--mu:#C8B68E;--ln:#3A3020;--nu:#C9A24B;--sf:#16130F}
+.joias .logo{color:transparent!important;background:url(assets/joias-logo-h.webp) left center/contain no-repeat;width:7.6rem;height:1.9rem;overflow:hidden;white-space:nowrap;letter-spacing:0}
+.joias .top{color:#C9A24B;border-bottom-color:#3A3020}
+.joias h2,.joias h3,.joias .pr b{color:#F1DFA4}
+.joias .nv button,.joias .mega button{color:#E9D9A8}
+.joias .lj{border-color:#3A3020}.joias .lj a{color:#C8B68E}.joias .lj a.on{color:#0C0B0A}
+.joias .dots button{border-color:#C9A24B}.joias .dots .on{background:#C9A24B}
+.joias .nl{background:#16130F;color:#F3E9D2;border-color:#3A3020}
+.joias .nl .btn{background:linear-gradient(135deg,#F1DFA4,#B8893A)}
+.joias input,.joias select{border-color:#3A3020}
+.joias .loja-info h3,.joias .mapa-cta{color:#F1DFA4;border-color:#C9A24B}
+.joias footer{border-color:#3A3020}
+.joias .btn{background:linear-gradient(135deg,#F1DFA4,#B8893A);border-color:#B8893A}
+.joias .btn.ol{background:none;color:#F1DFA4}
+.joias .tag,.joias .ib i,.joias .tabs .on{background:#C9A24B;border-color:#C9A24B}
+@media (max-width:640px){.lj a{padding:.3rem .6rem;font-size:.66rem;letter-spacing:.08em}}
 /* tema preto e prata */
 html:root:root{--bg:#0C0B0A;--sf:#151517;--ink:#ECEDEF;--mu:#A9ADB3;--ln:#2A2B2E;--nu:#B8BCC2;--on:#0C0B0A;color-scheme:dark}
 .logo{color:#E6E8EB;letter-spacing:.28em}
@@ -236,6 +263,7 @@ section{padding:1.75rem 0}
 <header>
   <div class="hd">
     <a class="logo" href="#">GARDINY</a>
+    <nav class="lj" aria-label="Escolher loja"><a href="./" id="ljR">Roupas</a><a href="./?loja=joias" id="ljJ">Joias</a></nav>
     <div class="sr"><input id="q" type="search" placeholder="Buscar produtos" aria-label="Buscar produtos"></div>
     <div class="ic">
       <button class="ib" id="bAcc" aria-label="Minha conta">&#9786;</button>
@@ -257,6 +285,7 @@ section{padding:1.75rem 0}
     </div>
   </div>
 </section>
+<div class="jban"><div class="w"><h1 class="vh">Gardiny Joias</h1><img src="assets/joias-logo.webp" alt="Gardiny Joias" width="587" height="653"><p>Joias para completar o seu look.</p></div></div>
 <main class="w">
   <div class="ben" id="ben"></div>
   <section class="so-pecas"><div class="sh"><h2>Categorias em destaque</h2></div><div class="cats" id="cats"></div></section>
@@ -295,14 +324,16 @@ section{padding:1.75rem 0}
 
 <script>
 const CFG={pix:5,parc:6,msg:["Pedido rápido pelo WhatsApp","5% de desconto no Pix","Até 6x sem juros","Atendimento personalizado"],cupons:{GARDINY10:10}};
-const CATS=["Novidades","Vestidos","Conjuntos","Moda festa"];
+const LOJA=new URLSearchParams(location.search).get("loja")=="joias"?"j":"r";
+if(LOJA=="j")document.documentElement.classList.add("joias");
+const CATS=LOJA=="j"?["Novidades","Anéis","Colares","Brincos","Pulseiras","Conjuntos de joias"]:["Novidades","Vestidos","Conjuntos","Moda festa"];
 const OCS=["Looks para trabalho","Looks para festas","Looks casuais","Looks para noite","Looks especiais"];
 const TM=["P","M","G","GG"],TC=["33/34","35/36","37/38","39/40"],A="assets/produtos/";
 /* id, nome, categoria, ocasião(0 trabalho,1 festas,2 casuais,3 noite,4 especiais), preço, cor, vídeo, fotos, extras */
-const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,old:x.old||0,g:["#151517","#2A2B2E"],cores:x.cores||[cor],t:x.t||TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
+const mk=(id,n,c,o,p,cor,v,f,x={})=>({id,n,c,o,p,loja:"r",joias:x.joias,old:x.old||0,g:["#151517","#2A2B2E"],cores:x.cores||[cor],t:x.t||TM,est:x.est??8,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",
   vid:v?A+"v"+v+".mp4":"",img:A+"t/"+(f.length?"f"+f[0]:"p"+v)+".webp",fotos:(f.length?f.map(k=>A+"f"+k+".webp"):[A+"p"+v+".webp"])});
 /* peças novas entram aqui: mk(id,"Nome","Categoria",ocasião,0,["Cor","#hex"],"vídeo",["fotos"],{d:"descrição"}) */
-const P=[
+const PRoupa=[
 mk(1,"Conjunto Colete e Calça Pantalona Azul Serenity","Conjuntos",3,0,["Azul claro","#A9C3DA"],"",["01"],{nv:1,b:1,d:"Colete frente única com botões e calça pantalona de cintura alta no mesmo tom. Elegante para jantar e noite."}),
 mk(2,"Vestido Curto Frente Única Chocolate","Vestidos",3,0,["Chocolate","#4A2E22"],"",["02"],{nv:1,d:"Vestido curto reto com alças finas cavadas. Tom chocolate, simples e marcante."}),
 mk(3,"Vestido Midi Tomara que Caia Rosé","Vestidos",1,0,["Rosé","#EBB8C3"],"",["03"],{nv:1,b:1,tags:["Moda festa"],d:"Vestido midi tomara que caia com saia evasê e pregas. Delicado para festas e eventos de dia."}),
@@ -321,8 +352,18 @@ mk(15,"Conjunto Blusa Gola Drapeada e Calça Alfaiataria Nude","Conjuntos",0,0,[
 mk(16,"Vestido Curto Off White Um Ombro com Broche","Vestidos",4,0,["Off white","#EFE9DC"],"",["16"],{nv:1,b:1,tags:["Moda festa"],d:"Vestido curto de linho off white, um ombro só com broche dourado em concha. Chique para eventos de dia."})
 ];
 const PR={1:259.9,2:169.9,3:229.9,4:249.9,5:239.9,6:219.9,7:289.9,8:189.9,9:209.9,10:199.9,11:229.9,12:269.9,13:269.9,14:189.9,15:249.9,16:219.9};
-P.forEach(p=>p.p=PR[p.id]);
-const find=id=>P.find(p=>p.id==id);
+PRoupa.forEach(p=>p.p=PR[p.id]);
+/* JOIAS (ids a partir de 101). Fotos em assets/produtos/jNN.webp e t/jNN.webp.
+   mkj(id,"Nome","Categoria",preço,"dourado"|"prateado",[ocasiões 0 trabalho,1 festas,2 casuais,3 noite,4 especiais],[cores de roupa que combinam: "neutro","quente","frio"],["NN"],{d:"descrição",t:["Único"]})
+   Numa roupa, mk(...,{joias:[101,105]}) escolhe as joias na mão; sem isso o site escolhe sozinho. */
+const mkj=(id,n,c,p,metal,oc,comb,f,x={})=>({id,n,c,o:oc[0]??2,oc,metal,comb,p,loja:"j",old:0,g:["#151517","#2A2B2E"],cores:[metal=="dourado"?["Dourado","#C9A24B"]:["Prateado","#C0C4CA"]],t:x.t||["Único"],est:x.est??5,best:x.b,nov:x.nv,tags:x.tags||[],d:x.d||"",vid:"",img:A+"t/j"+f[0]+".webp",fotos:f.map(k=>A+"j"+k+".webp")});
+const J=[
+];
+const P=LOJA=="j"?J:PRoupa,TODOS=[...PRoupa,...J];
+/* joia que combina com a roupa: mesma ocasião (+3) e cor da roupa que a joia valoriza (+2) */
+const famCor=p=>{const n=p.cores[0][0];return /branco|off|bege|nude|preto|marrom|chocolate|creme/i.test(n)?"neutro":/azul|lil|verde|cinza|prata/i.test(n)?"frio":"quente"};
+const sugJ=p=>p.joias?p.joias.map(i=>TODOS.find(j=>j.id==i)).filter(Boolean):J.map(j=>({j,s:(j.oc.includes(p.o)?3:0)+(j.comb.includes(famCor(p))?2:0)+(j.best?.5:0)})).filter(x=>x.s>=2).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.j);
+const find=id=>TODOS.find(p=>p.id==id);
 const S={cat:null,oc:null,q:"",fav:false};
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -344,7 +385,7 @@ $("#nav").innerHTML=`<button class="mn" id="bm">&#9776; Categorias</button>`+CAT
 $("#mg").innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join("");
 $("#bm").onclick=()=>$("#mega").classList.toggle("o");
 /* blocos */
-$("#cats").innerHTML=[["Vestidos",3],["Conjuntos",7],["Moda festa",12],["Novidades",1]].filter(([c,id])=>find(id)).map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#151517">${pa(find(id))}<span>${c}</span></button>`).join("");
+$("#cats").innerHTML=(LOJA=="j"?CATS.slice(1).map(c=>[c,(P.find(p=>p.c==c)||{}).id]):[["Vestidos",3],["Conjuntos",7],["Moda festa",12],["Novidades",1]]).filter(([c,id])=>find(id)).map(([c,id])=>`<button class="ct" data-c="${c}" style="background:#151517">${pa(find(id))}<span>${c}</span></button>`).join("");
 $("#oc").innerHTML=OCS.map((o,i)=>`<button data-o2="${i}" class="${i?"":"on"}">${o}</button>`).join("");
 $("#ig").innerHTML=P.slice(0,6).map(p=>`<div style="${bg(p.g)}">${pa(p,1)}</div>`).join("");
 /* cards */
@@ -352,8 +393,8 @@ const card=p=>{const d=p.old?Math.round((1-p.p/p.old)*100):0;return `<article cl
 let OC=0;
 function draw(){
   let l=P.filter(p=>(!S.cat||p.c==S.cat||p.tags.includes(S.cat)||(S.cat=="Novidades"&&p.nov)||(S.cat=="Outlet"&&p.old))&&(!S.fav||F.includes(p.id))&&(!S.q||p.n.toLowerCase().includes(S.q)));
-  $("#g1").innerHTML=l.length?l.map(card).join(""):`<p class="ms">${P.length?"Nenhum produto encontrado.":"Coleção nova chegando em breve. Fale com a gente pelo WhatsApp para saber das novidades."}</p>`;
-  $("#tD").textContent=S.fav?"Meus favoritos":S.cat||(S.q?"Resultados da busca":P.length?"Peças em destaque":"Nova coleção");
+  $("#g1").innerHTML=l.length?l.map(card).join(""):`<p class="ms">${P.length?"Nenhum produto encontrado.":(LOJA=="j"?"As joias chegam em breve.":"Coleção nova chegando em breve.")+" Fale com a gente pelo WhatsApp para saber das novidades."}</p>`;
+  $("#tD").textContent=S.fav?"Meus favoritos":S.cat||(S.q?"Resultados da busca":LOJA=="j"?(P.length?"Joias em destaque":"Joias"):P.length?"Peças em destaque":"Nova coleção");
   $("#clr").hidden=!(S.cat||S.q||S.fav);
   $("#g2").innerHTML=P.filter(p=>p.best).slice(0,4).map(card).join("");
   $("#g3").innerHTML=P.filter(p=>p.o==OC).map(card).join("")||`<p class="ms">Em breve.</p>`;
@@ -373,8 +414,8 @@ const ov=$("#ov"),dw=$("#dw"),md=$("#md");
 function closeAll(){dw.classList.remove("o");md.classList.remove("o");ov.classList.remove("o");$("#mega").classList.remove("o")}
 function openCart(){closeAll();cart();dw.classList.add("o");ov.classList.add("o")}
 function openP(id){const p=find(id);const CL=p.cores;let cor=0,tam=null,q=1,im=0;const G=[...(p.vid?[{v:p.vid}]:[]),...p.fotos.filter(f=>!p.vid||f.includes("/f")).map(f=>({f}))];
-  const rel=P.filter(r=>r.id!=id&&(r.c==p.c||r.o==p.o)).slice(0,3);
-  const R=()=>{md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#151517">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#151517" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros · ${fm(p.p*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> ${p.t==TM?`<button class="lk" id="gm">Guia de medidas</button>`:""}<div class="opt">${p.t.map(t=>`<button data-t="${t}" class="${t==tam?"on":""}">${t}</button>`).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${p.est?`Em estoque (${p.est} un.)`:"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div><h3 style="margin:2rem 0 1rem">Combina com</h3><div class="gr">${rel.map(card).join("")}</div>`;
+  const rel=(p.loja=="j"?J:PRoupa).filter(r=>r.id!=id&&(r.c==p.c||r.o==p.o)).slice(0,3),jo=p.loja=="r"?sugJ(p):[];
+  const R=()=>{md.innerHTML=`<button class="x" data-cl aria-label="Fechar">&times;</button><div class="pg"><div><div class="mw"><div class="mp" id="mp" style="background:#151517">${G[im].v?`<video src="${G[im].v}" poster="${p.img}" autoplay muted loop playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${G[im].f}" alt="${p.n}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}</div></div><div class="th">${G.map((g,i)=>`<button data-im="${i}" class="${i==im?"on":""}" style="background:#151517" aria-label="${g.v?"Vídeo":"Foto "+i}"><img src="${g.v?p.img:g.f}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${g.v?`<span class="pl" style="opacity:1">&#9654;</span>`:""}</button>`).join("")}</div></div><div><h2>${p.n}</h2><div class="pr"><b style="font-size:1.4rem">${fm(p.p)}</b>${p.old?`<s>${fm(p.old)}</s>`:""}</div><small class="ms">${CFG.parc}x de ${fm(p.p/CFG.parc)} sem juros · ${fm(p.p*(1-CFG.pix/100))} no Pix</small><p>${p.d}</p><b>Cor: ${CL[cor][0]}</b><div class="opt">${CL.map((c,i)=>`<button class="sw ${i==cor?"on":""}" data-co="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div><b>Tamanho</b> ${p.t==TM?`<button class="lk" id="gm">Guia de medidas</button>`:""}<div class="opt">${p.t.map(t=>`<button data-t="${t}" class="${t==tam?"on":""}">${t}</button>`).join("")}</div><div id="gmt" hidden><table><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr><tr><td>P</td><td>84</td><td>66</td><td>92</td></tr><tr><td>M</td><td>90</td><td>72</td><td>98</td></tr><tr><td>G</td><td>96</td><td>78</td><td>104</td></tr><tr><td>GG</td><td>102</td><td>84</td><td>110</td></tr></table></div><p class="ms">${p.est?`Em estoque (${p.est} un.)`:"Produto indisponível"}</p><span class="q"><button data-qm aria-label="Menos">&minus;</button><span>${q}</span><button data-qp aria-label="Mais">+</button></span><div class="in2"><button class="btn" id="ad" ${p.est?"":"disabled"}>Adicionar ao carrinho</button><button class="btn ol" id="bn" ${p.est?"":"disabled"}>Pedir pelo WhatsApp</button><span class="ms" id="pm"></span></div><p class="ms">Finalize a compra pelo WhatsApp: seu pedido vai pronto em uma mensagem.</p></div></div>${jo.length?`<h3 style="margin:2rem 0 1rem">Complete o look com uma joia</h3><div class="gr">${jo.map(card).join("")}</div>`:""}<h3 style="margin:2rem 0 1rem">${p.loja=="j"?"Outras joias":"Combina com"}</h3><div class="gr">${rel.map(card).join("")}</div>`;
     if(!G[im].v)$("#mp").onclick=()=>$("#mp").classList.toggle("z");if($("#gm"))$("#gm").onclick=()=>{$("#gmt").hidden=!$("#gmt").hidden};
     const add=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return false}const k=C.find(i=>i.id==id&&i.cor==CL[cor][0]&&i.tam==tam);k?k.q+=q:C.push({id,cor:CL[cor][0],tam,q});cart();return true};
     $("#ad").onclick=()=>{if(add()){$("#pm").textContent="Adicionado ao carrinho.";}};$("#bn").onclick=()=>{if(!tam){$("#pm").textContent="Escolha um tamanho.";return}wa([{id,cor:CL[cor][0],tam,q}])};
@@ -427,13 +468,14 @@ if(location.hash){history.replaceState(null,"",location.pathname+location.search
 /* link da foto da peça (mensagem do WhatsApp) abre a peça: ?p=ID */
 {const pid=new URLSearchParams(location.search).get("p");if(pid&&find(pid)){history.replaceState(null,"",location.pathname);addEventListener("load",()=>setTimeout(()=>openP(+pid),300))}}
 addEventListener("load",()=>scrollTo(0,0));
+document.getElementById(LOJA=="j"?"ljJ":"ljR").classList.add("on");document.getElementById(LOJA=="j"?"ljJ":"ljR").setAttribute("aria-current","page");
 document.querySelector(".logo").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:"smooth"})});
 document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector("#prod").scrollIntoView({behavior:"smooth"})}));
 /* Abertura cinematográfica: o vídeo (frames, sem áudio) toca sozinho e para no último quadro */
 (()=>{
   const F={total:160,desktop:"assets/frames/desktop/f_{n}.webp?v=6",mobile:"assets/frames/mobile/f_{n}.webp?v=6"};
   const cine=document.querySelector(".cine"),canvas=cine&&cine.querySelector(".cine-canvas");
-  if(!cine||!canvas)return;
+  if(!cine||!canvas||LOJA=="j")return;
   const reduzir=false; /* a rolagem é do usuário: roda mesmo com "reduzir movimento" ligado */
   const celular=matchMedia("(max-width: 760px)").matches;
   const ctx=canvas.getContext("2d",{alpha:false}),total=F.total,padrao=celular?F.mobile:F.desktop;
