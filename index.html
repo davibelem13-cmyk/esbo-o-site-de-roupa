@@ -126,7 +126,17 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid
 .jban{display:none}
 .joias .cine{display:none}
 .joias .jban{display:block;text-align:center;padding:3.5rem 1rem 2.5rem;background:radial-gradient(ellipse at 50% 0,rgb(201 162 75/.18),transparent 70%)}
-.jban img{width:min(300px,62vw);height:auto;display:block;margin:0 auto 1rem}
+.jlogo{position:relative;width:min(300px,62vw);margin:0 auto 1rem}
+.jban img{width:100%;height:auto;display:block}
+/* brilho dourado passando (botão de troca e logo das joias) */
+@keyframes reluz{0%,30%{background-position:100% 0}75%,100%{background-position:0% 0}}
+.jlogo::after,.joias .logo::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgb(255 248 220/.6) 44%,#fff 50%,rgb(255 248 220/.6) 56%,transparent 68%) no-repeat;background-size:300% 100%;animation:reluz 3.2s ease-in-out infinite;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.jlogo::after{--m:url(assets/joias-logo.webp)}
+.joias .logo{position:relative}.joias .logo::after{--m:url(assets/joias-logo-h.webp);-webkit-mask-position:left center;mask-position:left center}
+.lj a#ljJ{position:relative;overflow:hidden;background:linear-gradient(135deg,#F7E7AE,#C9A24B 45%,#8A6424 70%,#E9CF85);color:#1A1306;font-weight:600;box-shadow:0 0 10px rgb(201 162 75/.55);animation:pulsar 2.4s ease-in-out infinite}
+.lj a#ljJ::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.9) 50%,transparent 65%) no-repeat;background-size:250% 100%;animation:reluz 2.6s ease-in-out infinite}
+@keyframes pulsar{0%,100%{box-shadow:0 0 6px rgb(201 162 75/.4)}50%{box-shadow:0 0 16px rgb(241 223 164/.85)}}
+.lj a#ljR.on{background:linear-gradient(135deg,#E6E8EB,#8E939A)}
 .jban p{color:#D9C38A;margin:0;letter-spacing:.06em}
 /* loja de joias: tema dourado */
 html.joias:root:root{--ink:#F3E9D2;--mu:#C8B68E;--ln:#3A3020;--nu:#C9A24B;--sf:#16130F}
@@ -285,7 +295,7 @@ section{padding:1.75rem 0}
     </div>
   </div>
 </section>
-<div class="jban"><div class="w"><h1 class="vh">Gardiny Joias</h1><img src="assets/joias-logo.webp" alt="Gardiny Joias" width="587" height="653"><p>Joias para completar o seu look.</p></div></div>
+<div class="jban"><div class="w"><h1 class="vh">Gardiny Joias</h1><div class="jlogo"><img src="assets/joias-logo.webp" alt="Gardiny Joias" width="587" height="653"></div><p>Joias para completar o seu look.</p></div></div>
 <main class="w">
   <div class="ben" id="ben"></div>
   <section class="so-pecas"><div class="sh"><h2>Categorias em destaque</h2></div><div class="cats" id="cats"></div></section>
